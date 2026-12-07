@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/{{ORG}}/.github/blob/main/POLITICA.md"><img alt="Política dos repositórios" src="https://img.shields.io/badge/pol%C3%ADtica-dos%20reposit%C3%B3rios-007aa5?style=for-the-badge"></a>
-  <a href="https://github.com/{{ORG}}/.github/blob/main/CHECKLIST.md"><img alt="Checklist" src="https://img.shields.io/badge/checklist-14%20itens-08202f?style=for-the-badge"></a>
+  <a href="https://github.com/{{ORG}}/.github/blob/main/CHECKLIST.md"><img alt="Checklist" src="https://img.shields.io/badge/checklist-17%20itens-08202f?style=for-the-badge"></a>
   <a href="https://github.com/{{ORG}}/.github/blob/main/CONTRIBUTING.md"><img alt="Como contribuir" src="https://img.shields.io/badge/como-contribuir-2b6cb0?style=for-the-badge"></a>
 </p>
 
@@ -19,7 +19,7 @@ códigos, tutoriais e trabalhos dos nossos projetos de robótica, automação, c
 | Eu quero… | Vá para |
 |---|---|
 | Criar um repositório novo já no padrão | [repositório modelo](https://github.com/{{ORG}}/modelo-repositorio) → **Use this template** |
-| Saber se o meu repositório está pronto | [checklist de 14 itens](https://github.com/{{ORG}}/.github/blob/main/CHECKLIST.md) |
+| Saber se o meu repositório está pronto | [checklist de 17 itens](https://github.com/{{ORG}}/.github/blob/main/CHECKLIST.md) |
 | Entender as regras e o porquê de cada uma | [política dos repositórios](https://github.com/{{ORG}}/.github/blob/main/POLITICA.md) |
 | Ligar a verificação automática no meu repositório | [como ativar a verificação](https://github.com/{{ORG}}/.github/blob/main/CONTRIBUTING.md#verificação-automática) |
 
