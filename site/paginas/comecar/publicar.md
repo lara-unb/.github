@@ -67,7 +67,7 @@ No *pull request* aparece a verificação **Qualidade LARA**. Ela leva um ou doi
 
 ## Passo 5 — Acabamentos (recomendados)
 
-- **Topics**: na engrenagem ao lado de *About*, acrescente palavras como `python`, `ros2`, `imu`, `reabilitacao`.
+- **Topics**: na engrenagem ao lado de *About*, acrescente palavras como `python`, `ros2`, `imu` e o topic da área (`area-reabilitacao`, `area-movimento`, `area-movel`, `area-manipuladores`, `area-humanoides`, `area-ensino`, `area-ferramentas`, `area-medica` ou `area-laboratorio`), para o projeto aparecer no grupo certo da página da organização.
 - **Demonstração**: uma foto, GIF ou saída real do projeto funcionando na seção *Demonstração* do README.
 - **Como citar**: ajuste o `CITATION.cff` com o seu nome; o GitHub passa a mostrar *Cite this repository*.
 

@@ -1,0 +1,48 @@
+# Área de cada repositório na página da organização.
+# Repositório novo: acrescente o nome na área certa ou coloque o topic indicado em "topic" (por exemplo area-reabilitacao).
+# O que não estiver em nenhuma área aparece em "Outros".
+
+Reabilitação e Projeto EMA:
+  topic: area-reabilitacao
+  repositorios: [ema_button, ema_common_msgs, ema_controllers, ema_emg_simulink, ema_fes_cycling, ema_fes_rowing,
+    ema_fes_walking, ema_motion_analysis, ema_motion_analysis_imu, ema_stim_matrix, ema_supervisor, ema_ui,
+    ema_vr_rehab, Estimulema, Hasomed-training, hasomed_rehastim_stimulator, sram_powertap_pedals,
+    miguelabs_forcesensor, VR_velocity]
+
+Movimento humano e sensores:
+  topic: area-movimento
+  repositorios: [imu_yostlab_basics, yostlabs_3space_imu, tutorial_documentacao_imu, imu-clinical-bottlenecks,
+    OpenSense, Tutorial-OpenSim-MOCO, openpose, ros-hpe-onnx, sensors]
+
+Robótica médica:
+  topic: area-medica
+  repositorios: [NeedleSteering, APIs-NDI-Digital]
+
+Robótica móvel e cooperativa:
+  topic: area-movel
+  repositorios: [amora, aramis, athos, porthos, guide_robot, cooperative, CoopRobo, CoopRobo-pt, multi-camera-ros,
+    gnss-iot-server, Kyle_XY_Jesse_XX]
+
+Manipuladores:
+  topic: area-manipuladores
+  repositorios: [Cyton-LARA, LibCyton, catkin_ur3_ws, ur3-mujoco-warp-drl-pushing, ros-mcp-UR3-antigravity,
+    rleg-overo]
+
+Humanoides e competição (NAO):
+  topic: area-humanoides
+  repositorios: [UnBeatables, UnBeatables-Template-CPP, UnBeatables_Public, UnBeatables_Simulation,
+    UnBeatables_Treinamento, Fundamentos_Robotica_Grupo2_NAO_Coreograph, Fundamentos_Robotica_NAO_Coreograph]
+
+Ensino:
+  topic: area-ensino
+  repositorios: [Edubot, Edubot_2026, Fundamentos_Robotica_Grupo_2_Sparki, Fundamentos_Robotica_Grupo_EDRA,
+    Fundamentos_Robotica_Grupo_Sparki, dicas-programacao]
+
+Bibliotecas e ferramentas:
+  topic: area-ferramentas
+  repositorios: [bayesianfiltering-cpp, gMatrix, gdatalogger, bluepill-STM32F103, utils]
+
+Laboratório e documentos:
+  topic: area-laboratorio
+  repositorios: [DOCUMENTS, Publications, Modelo-tese-dissertacao-Ene-UnB-sharelatex, modelo-repositorio,
+    lara-unb.github.io]
