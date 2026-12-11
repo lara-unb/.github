@@ -40,6 +40,7 @@ garantem o mínimo para que outra pessoa entenda o projeto, rode e continue, e n
 | Verificação automática | confere o checklist e o código novo a cada *pull request* e explica o que falta | aba *Actions* de cada repositório |
 | Prompts testados | pedem à IA o README e os comentários do código no padrão do LARA | [Prompts](prompts/index.md) |
 | Validades | um robô avisa todo mês o que vai vencer ou mudar | [Manutenção → Validades](manutencao/validades.md) |
+| Decisões | cada escolha do sistema, com alternativas e evidência | [Decisões](decisoes/index.md) |
 
 !!! note "Atualizado em {{DATA}}"
     Este site é gerado automaticamente a partir do repositório

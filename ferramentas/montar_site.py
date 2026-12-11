@@ -192,6 +192,11 @@ def main():
         alvo.parent.mkdir(parents=True, exist_ok=True)
         alvo.write_text(trocar_links((RAIZ / orig).read_text(encoding="utf-8"), dest), encoding="utf-8")
     (DOCS / "manutencao" / "validades.md").write_text(validades(), encoding="utf-8")
+    pasta_adr = DOCS / "decisoes"
+    pasta_adr.mkdir(exist_ok=True)
+    for adr in sorted((RAIZ / "adr").glob("*.md")):
+        nome = "index.md" if adr.name == "README.md" else adr.name
+        (pasta_adr / nome).write_text(adr.read_text(encoding="utf-8"), encoding="utf-8")
     inicio = DOCS / "index.md"
     texto = inicio.read_text(encoding="utf-8")
     for chave, valor in numeros(org).items():

@@ -66,6 +66,7 @@ nav:
       - Prompt do README: prompts/readme.md
       - Prompt dos comentários: prompts/comentarios.md
   - Termos explicados: termos.md
+  - Decisões: decisoes/index.md
   - Manutenção:
       - Validades: manutencao/validades.md
       - Como manter: manutencao/manutencao.md
