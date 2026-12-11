@@ -18,6 +18,7 @@ códigos, tutoriais e trabalhos dos nossos projetos de robótica, automação, c
 
 | Eu quero… | Vá para |
 |---|---|
+| Um passo a passo com imagens, os prompts prontos e os termos explicados | [site do LARA](https://{{ORG}}.github.io/) |
 | Criar um repositório novo já no padrão | [repositório modelo](https://github.com/{{ORG}}/modelo-repositorio) → **Use this template** |
 | Saber se o meu repositório está pronto | [checklist de 17 itens](https://github.com/{{ORG}}/.github/blob/main/CHECKLIST.md) |
 | Entender as regras e o porquê de cada uma | [política dos repositórios](https://github.com/{{ORG}}/.github/blob/main/POLITICA.md) |

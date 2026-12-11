@@ -13,7 +13,7 @@ Por isso a política segue quatro princípios:
 
 1. **Pouco obrigatório.** Só é obrigatório o que, se faltar, impede outra pessoa de usar o projeto. O resto é
    recomendado.
-2. **Tudo tem modelo pronto.** Nenhuma regra pede para começar do zero: o [repositório modelo](https://github.com/Lara-UnB-Staging/modelo-repositorio)
+2. **Tudo tem modelo pronto.** Nenhuma regra pede para começar do zero: o [repositório modelo](https://github.com/lara-unb/modelo-repositorio)
    já vem cumprindo a política.
 3. **A máquina confere, e explica.** A verificação automática diz em português o que falta e como resolver, em vez de
    só reprovar.

@@ -109,7 +109,7 @@
   tipo: sistema
   onde: "prompts/ (testados com Claude Haiku em 03/12/2026)"
   revisar: 2027-06-03
-  fonte: https://github.com/Lara-UnB-Staging/.github/tree/main/prompts
+  fonte: https://github.com/lara-unb/.github/tree/main/prompts
   se_parar: "Modelos de IA são trocados e aposentados. A cada semestre, rodar de novo os testes dos prompts com o modelo que os alunos estiverem usando e atualizar a seção Testes."
   bloqueia: não
 

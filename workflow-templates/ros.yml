@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   ros:
-    uses: Lara-UnB-Staging/.github/.github/workflows/ros.yml@main
+    uses: lara-unb/.github/.github/workflows/ros.yml@main
     with:
       ros-distro: humble

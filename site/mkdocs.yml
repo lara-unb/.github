@@ -1,0 +1,72 @@
+site_name: LARA — Laboratório de Automação e Robótica (UnB)
+site_url: https://lara-unb.github.io/
+site_description: Como trabalhar com código e repositórios no LARA
+repo_url: https://github.com/lara-unb/.github
+repo_name: lara-unb/.github
+edit_uri: ""
+docs_dir: docs
+site_dir: public
+copyright: LARA/UnB — conteúdo gerado a partir do repositório lara-unb/.github
+
+theme:
+  name: material
+  language: pt-BR
+  logo: imagens/logo.png
+  favicon: imagens/logo.png
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Mudar para o modo escuro
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Mudar para o modo claro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - estilo.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Início: index.md
+  - Começar:
+      - Sou novo no LARA: comecar/novo.md
+      - Publicar o meu projeto: comecar/publicar.md
+      - Continuar um projeto: comecar/continuar.md
+  - Regras:
+      - Política dos repositórios: regras/politica.md
+      - Checklist: regras/checklist.md
+      - Como contribuir: regras/contribuir.md
+      - Código de conduta: regras/conduta.md
+  - Prompts:
+      - Como pedir à IA: prompts/index.md
+      - Prompt do README: prompts/readme.md
+      - Prompt dos comentários: prompts/comentarios.md
+  - Termos explicados: termos.md
+  - Manutenção:
+      - Validades: manutencao/validades.md
+      - Como manter: manutencao/manutencao.md
+      - Sobre este site: manutencao/sobre.md

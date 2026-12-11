@@ -15,9 +15,9 @@ Os administradores da organização podem passar por cima da regra em emergênci
 histórico uma senha publicada por engano.
 
 Uso (precisa de um token de administrador da organização em GITHUB_TOKEN):
-    python ferramentas/protecao.py Lara-UnB-Staging --simular
-    python ferramentas/protecao.py Lara-UnB-Staging
-    python ferramentas/protecao.py Lara-UnB-Staging --conferir
+    python ferramentas/protecao.py lara-unb --simular
+    python ferramentas/protecao.py lara-unb
+    python ferramentas/protecao.py lara-unb --conferir
 """
 
 import argparse

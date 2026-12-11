@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Lara-UnB-Staging/.github/main/profile/banner.svg" alt="LARA — Laboratório de Automação e Robótica da UnB" width="100%">
+  <img src="https://raw.githubusercontent.com/lara-unb/.github/main/profile/banner.svg" alt="LARA — Laboratório de Automação e Robótica da UnB" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/Lara-UnB-Staging/.github/blob/main/POLITICA.md"><img alt="Política dos repositórios" src="https://img.shields.io/badge/pol%C3%ADtica-dos%20reposit%C3%B3rios-007aa5?style=for-the-badge"></a>
-  <a href="https://github.com/Lara-UnB-Staging/.github/blob/main/CHECKLIST.md"><img alt="Checklist" src="https://img.shields.io/badge/checklist-17%20itens-08202f?style=for-the-badge"></a>
-  <a href="https://github.com/Lara-UnB-Staging/.github/blob/main/CONTRIBUTING.md"><img alt="Como contribuir" src="https://img.shields.io/badge/como-contribuir-2b6cb0?style=for-the-badge"></a>
+  <a href="https://github.com/lara-unb/.github/blob/main/POLITICA.md"><img alt="Política dos repositórios" src="https://img.shields.io/badge/pol%C3%ADtica-dos%20reposit%C3%B3rios-007aa5?style=for-the-badge"></a>
+  <a href="https://github.com/lara-unb/.github/blob/main/CHECKLIST.md"><img alt="Checklist" src="https://img.shields.io/badge/checklist-17%20itens-08202f?style=for-the-badge"></a>
+  <a href="https://github.com/lara-unb/.github/blob/main/CONTRIBUTING.md"><img alt="Como contribuir" src="https://img.shields.io/badge/como-contribuir-2b6cb0?style=for-the-badge"></a>
 </p>
 
 O **LARA** é um laboratório de pesquisa, desenvolvimento e inovação da Universidade de Brasília. Aqui ficam os
@@ -18,10 +18,11 @@ códigos, tutoriais e trabalhos dos nossos projetos de robótica, automação, c
 
 | Eu quero… | Vá para |
 |---|---|
-| Criar um repositório novo já no padrão | [repositório modelo](https://github.com/Lara-UnB-Staging/modelo-repositorio) → **Use this template** |
-| Saber se o meu repositório está pronto | [checklist de 17 itens](https://github.com/Lara-UnB-Staging/.github/blob/main/CHECKLIST.md) |
-| Entender as regras e o porquê de cada uma | [política dos repositórios](https://github.com/Lara-UnB-Staging/.github/blob/main/POLITICA.md) |
-| Ligar a verificação automática no meu repositório | [como ativar a verificação](https://github.com/Lara-UnB-Staging/.github/blob/main/CONTRIBUTING.md#verificação-automática) |
+| Um passo a passo com imagens, os prompts prontos e os termos explicados | [site do LARA](https://lara-unb.github.io/) |
+| Criar um repositório novo já no padrão | [repositório modelo](https://github.com/lara-unb/modelo-repositorio) → **Use this template** |
+| Saber se o meu repositório está pronto | [checklist de 17 itens](https://github.com/lara-unb/.github/blob/main/CHECKLIST.md) |
+| Entender as regras e o porquê de cada uma | [política dos repositórios](https://github.com/lara-unb/.github/blob/main/POLITICA.md) |
+| Ligar a verificação automática no meu repositório | [como ativar a verificação](https://github.com/lara-unb/.github/blob/main/CONTRIBUTING.md#verificação-automática) |
 
 ## Como nomeamos os repositórios
 
@@ -37,15 +38,87 @@ Nome em minúsculas, palavras separadas por hífen, começando pelo tipo:
 
 ## Repositórios
 
-**5 repositórios** · 5 com mudanças no último ano · atualizado em 05/12/2026
+**70 repositórios** · 13 com mudanças no último ano · atualizado em 11/12/2026
 
 | Repositório | O que é | Tipo | Qualidade | Última mudança |
 |---|---|---|---|---|
-| [exemplo-ros1](https://github.com/Lara-UnB-Staging/exemplo-ros1) | Exemplo de projeto legado (ROS 1 Noetic e Python 2) no padrão do LARA | — | [![Qualidade](https://github.com/Lara-UnB-Staging/exemplo-ros1/actions/workflows/qualidade.yml/badge.svg)](https://github.com/Lara-UnB-Staging/exemplo-ros1/actions/workflows/qualidade.yml) | 2026-12-03 |
-| [modelo-repositorio](https://github.com/Lara-UnB-Staging/modelo-repositorio) | Modelo para começar um projeto do LARA já no padrão: README, licença, .gitignore, CHANGELOG e verificação… | — | [![Qualidade](https://github.com/Lara-UnB-Staging/modelo-repositorio/actions/workflows/qualidade.yml/badge.svg)](https://github.com/Lara-UnB-Staging/modelo-repositorio/actions/workflows/qualidade.yml) | 2026-12-03 |
-| [exemplo-sensor](https://github.com/Lara-UnB-Staging/exemplo-sensor) | Demonstração: leitura de sensor pela serial, corrigida para o padrão do LARA | — | [![Qualidade](https://github.com/Lara-UnB-Staging/exemplo-sensor/actions/workflows/qualidade.yml/badge.svg)](https://github.com/Lara-UnB-Staging/exemplo-sensor/actions/workflows/qualidade.yml) | 2026-12-03 |
-| [medicao-linha-de-base](https://github.com/Lara-UnB-Staging/medicao-linha-de-base) | Medição única da linha de base do Qlty nos repositórios do lara-unb (teste) | — | — | 2026-12-03 |
-| [exemplo-firmware](https://github.com/Lara-UnB-Staging/exemplo-firmware) | Exemplo de firmware ESP32 no padrão do LARA: leitura de sensor analógico com média | — | [![Qualidade](https://github.com/Lara-UnB-Staging/exemplo-firmware/actions/workflows/qualidade.yml/badge.svg)](https://github.com/Lara-UnB-Staging/exemplo-firmware/actions/workflows/qualidade.yml) | 2026-12-03 |
+| [Edubot_2026](https://github.com/lara-unb/Edubot_2026) | _sem descrição_ | — | — | 2026-12-10 |
+| [imu-clinical-bottlenecks](https://github.com/lara-unb/imu-clinical-bottlenecks) | Materiais complementares de uma revisão narrativa sobre os gargalos que limitam a confiança clínica de… | — | — | 2026-11-25 |
+| [ros-mcp-UR3-antigravity](https://github.com/lara-unb/ros-mcp-UR3-antigravity) | _sem descrição_ | — | — | 2026-11-19 |
+| [tutorial_documentacao_imu](https://github.com/lara-unb/tutorial_documentacao_imu) | _sem descrição_ | — | — | 2026-10-22 |
+| [bayesianfiltering-cpp](https://github.com/lara-unb/bayesianfiltering-cpp) | C++ Bayesian filtering library | — | — | 2026-10-06 |
+| [OpenSense](https://github.com/lara-unb/OpenSense) | LARA's repository for studies in markerless mocap using IMUs processed in OpenSense | — | — | 2026-08-19 |
+| [ur3-mujoco-warp-drl-pushing](https://github.com/lara-unb/ur3-mujoco-warp-drl-pushing) | _sem descrição_ | — | — | 2026-07-21 |
+| [Kyle_XY_Jesse_XX](https://github.com/lara-unb/Kyle_XY_Jesse_XX) | Plataformas de manipuladores móveis dotados de placa x86 embarcado e wifi, em tração diferencial, com… | — | — | 2026-07-15 |
+| [Hasomed-training](https://github.com/lara-unb/Hasomed-training) | Treinamento para uso dos dispositivos Hasomed - documentação, manuais e scripts | — | — | 2026-04-15 |
+| [imu_yostlab_basics](https://github.com/lara-unb/imu_yostlab_basics) | Biblioteca e guia básico para utilizar o IMU. | — | — | 2026-03-28 |
+| [Tutorial-OpenSim-MOCO](https://github.com/lara-unb/Tutorial-OpenSim-MOCO) | _sem descrição_ | — | — | 2026-03-23 |
+| [multi-camera-ros](https://github.com/lara-unb/multi-camera-ros) | Catkin workspace for multiple cameras localisation system with aruco package | — | — | 2026-03-09 |
+| [ros-hpe-onnx](https://github.com/lara-unb/ros-hpe-onnx) | Estimacao de pose humana com modelo yolo-pose em onnxruntime para integracao com kinects e ros2 | — | — | 2026-02-09 |
+
+<details><summary>Ver os outros 57 repositórios (sem mudanças há mais de um ano ou arquivados)</summary>
+
+| Repositório | O que é | Tipo | Qualidade | Última mudança |
+|---|---|---|---|---|
+| [UnBeatables](https://github.com/lara-unb/UnBeatables) | _sem descrição_ | — | — | 2025-10-14 |
+| [NeedleSteering](https://github.com/lara-unb/NeedleSteering) | Projeto Needle Steering | — | — | 2025-09-23 |
+| [UnBeatables-Template-CPP](https://github.com/lara-unb/UnBeatables-Template-CPP) | _sem descrição_ | — | — | 2025-06-12 |
+| [Edubot](https://github.com/lara-unb/Edubot) | Educational project on robotics | — | — | 2025-05-26 |
+| [ema_motion_analysis](https://github.com/lara-unb/ema_motion_analysis) | General human motion analysis demonstration | — | — | 2023-11-07 |
+| [Fundamentos_Robotica_Grupo2_NAO_Coreograph](https://github.com/lara-unb/Fundamentos_Robotica_Grupo2_NAO_Coreograph) | _sem descrição_ | — | — | 2023-07-12 |
+| [Fundamentos_Robotica_NAO_Coreograph](https://github.com/lara-unb/Fundamentos_Robotica_NAO_Coreograph) | _sem descrição_ | — | — | 2023-07-10 |
+| [Fundamentos_Robotica_Grupo_Sparki](https://github.com/lara-unb/Fundamentos_Robotica_Grupo_Sparki) | _sem descrição_ | — | — | 2023-06-09 |
+| [Fundamentos_Robotica_Grupo_2_Sparki](https://github.com/lara-unb/Fundamentos_Robotica_Grupo_2_Sparki) | _sem descrição_ | — | — | 2023-06-06 |
+| [Fundamentos_Robotica_Grupo_EDRA](https://github.com/lara-unb/Fundamentos_Robotica_Grupo_EDRA) | Repositório do grupo EDRA da disciplina de Fundamentos de Robótica. | — | — | 2023-05-18 |
+| [VR_velocity](https://github.com/lara-unb/VR_velocity) | _sem descrição_ | — | — | 2023-02-07 |
+| [Jumpo_Draft](https://github.com/lara-unb/Jumpo_Draft) | _sem descrição_ | — | — | 2022-12-06 |
+| [ema_common_msgs](https://github.com/lara-unb/ema_common_msgs) | Repository to hold ROS msgs for EMA project | — | — | 2022-11-21 |
+| [yostlabs_3space_imu](https://github.com/lara-unb/yostlabs_3space_imu) | _sem descrição_ | — | — | 2022-11-21 |
+| [hasomed_rehastim_stimulator](https://github.com/lara-unb/hasomed_rehastim_stimulator) | _sem descrição_ | — | — | 2022-11-21 |
+| [ema_fes_cycling](https://github.com/lara-unb/ema_fes_cycling) | EMA FES Cycling - rehabilitation technology to make cycling a reality for people with motor disabilities… | — | — | 2022-11-21 |
+| [Publications](https://github.com/lara-unb/Publications) | Repositório de Trabalhos de Graduação (TGs) dos alunos do LARA | — | — | 2022-05-23 |
+| [ema_motion_analysis_imu](https://github.com/lara-unb/ema_motion_analysis_imu) | _sem descrição_ | — | — | 2021-12-21 |
+| [catkin_ur3_ws](https://github.com/lara-unb/catkin_ur3_ws) | catkin_ur3_ws | — | — | 2021-11-17 |
+| [amora](https://github.com/lara-unb/amora) | The Autonomous Mobile Robot Algorithms (AMORA) project aims to enable our Pioneer 3 robots to perform… | — | — | 2021-11-15 |
+| [Modelo-tese-dissertacao-Ene-UnB-sharelatex](https://github.com/lara-unb/Modelo-tese-dissertacao-Ene-UnB-sharelatex) | This repo contains the latex files for the UnB-FT dissertation model. | — | — | 2021-10-18 |
+| [cooperative](https://github.com/lara-unb/cooperative) | Cooperative robotics environment | — | — | 2021-07-26 |
+| [UnBeatables_Public](https://github.com/lara-unb/UnBeatables_Public) | Repositório da equipe de competição UnBeatables, com arquivos compartilhados publicamente. | — | — | 2021-02-26 |
+| [UnBeatables_Simulation](https://github.com/lara-unb/UnBeatables_Simulation) | Repository destined to code related to the simulation of NAO Robots by the competition team UnBeatables. | — | — | 2021-01-19 |
+| [CoopRobo-pt](https://github.com/lara-unb/CoopRobo-pt) | _sem descrição_ | — | — | 2020-12-15 |
+| [UnBeatables_Treinamento](https://github.com/lara-unb/UnBeatables_Treinamento) | _sem descrição_ | — | — | 2020-12-11 |
+| [ema_stim_matrix](https://github.com/lara-unb/ema_stim_matrix) | _sem descrição_ | — | — | 2020-09-08 |
+| [CoopRobo](https://github.com/lara-unb/CoopRobo) | _sem descrição_ | — | — | 2020-08-05 |
+| [sram_powertap_pedals](https://github.com/lara-unb/sram_powertap_pedals) | _sem descrição_ | — | — | 2020-07-21 |
+| [miguelabs_forcesensor](https://github.com/lara-unb/miguelabs_forcesensor) | _sem descrição_ | — | — | 2020-06-29 |
+| [gnss-iot-server](https://github.com/lara-unb/gnss-iot-server) | _sem descrição_ | — | — | 2020-03-07 |
+| [aramis](https://github.com/lara-unb/aramis) | Pioneer 3DX | — | — | 2020-03-04 |
+| [ema_fes_rowing](https://github.com/lara-unb/ema_fes_rowing) | Softwares in python and arduino(C++) for the control of FES rowing | — | — | 2020-02-04 |
+| [ema_button](https://github.com/lara-unb/ema_button) | Implementação de botão no Raspberry | — | — | 2019-11-15 |
+| [ema_vr_rehab](https://github.com/lara-unb/ema_vr_rehab) | Unreal Engine virtual reality project to aid rehab pacient | — | — | 2019-11-06 |
+| [porthos](https://github.com/lara-unb/porthos) | Pioneer 3AT | — | — | 2019-09-09 |
+| [athos](https://github.com/lara-unb/athos) | _sem descrição_ | — | — | 2019-09-09 |
+| [Estimulema](https://github.com/lara-unb/Estimulema) | Firmware and GUI for Estimulema | — | — | 2019-08-27 |
+| [ema_emg_simulink](https://github.com/lara-unb/ema_emg_simulink) | _sem descrição_ | — | — | 2019-08-15 |
+| [ema_controllers](https://github.com/lara-unb/ema_controllers) | _sem descrição_ | — | — | 2019-07-16 |
+| [lara-unb.github.io](https://github.com/lara-unb/lara-unb.github.io) | Laboratório de Automação e Robótica (LARA) - University of Brasília | — | — | 2019-07-11 |
+| [dicas-programacao](https://github.com/lara-unb/dicas-programacao) | Dicas de Programação ( Apresentação ) | — | — | 2019-05-27 |
+| [bluepill-STM32F103](https://github.com/lara-unb/bluepill-STM32F103) | Software development enviroment for low-cost "blue pill" STM32F103 board | — | — | 2019-02-19 |
+| [gMatrix](https://github.com/lara-unb/gMatrix) | Biblioteca de cálculo matricial em linguagem C, com código fonte, configurável. Testada em diferentes… | — | — | 2018-10-13 |
+| [gdatalogger](https://github.com/lara-unb/gdatalogger) | _sem descrição_ | — | — | 2018-07-21 |
+| [ema_supervisor](https://github.com/lara-unb/ema_supervisor) | _sem descrição_ | — | — | 2018-05-25 |
+| [DOCUMENTS](https://github.com/lara-unb/DOCUMENTS) | This repository contains templates, manuals and scripts created at the Automation and Robotics Laboratory… | — | — | 2018-04-15 |
+| [ema_fes_walking](https://github.com/lara-unb/ema_fes_walking) | _sem descrição_ | — | — | 2018-04-10 |
+| [ema_ui](https://github.com/lara-unb/ema_ui) | _sem descrição_ | — | — | 2018-03-19 |
+| [openpose](https://github.com/lara-unb/openpose) | Cópia local do trabalho realizado pela Carnegie Mellon University - OpenPose | — | — | 2018-02-26 |
+| [LibCyton](https://github.com/lara-unb/LibCyton) | _sem descrição_ | — | — | 2017-10-11 |
+| [Cyton-LARA](https://github.com/lara-unb/Cyton-LARA) | Manipulador Cyton LARA | — | — | 2017-07-10 |
+| [rleg-overo](https://github.com/lara-unb/rleg-overo) | _sem descrição_ | — | — | 2016-09-14 |
+| [APIs-NDI-Digital](https://github.com/lara-unb/APIs-NDI-Digital) | APIs for NDI Digital Systems (Polaris and Aurora) | — | — | 2016-04-21 |
+| [utils](https://github.com/lara-unb/utils) | Useful code that is not exclusive to any other repository | — | — | 2015-07-21 |
+| [guide_robot](https://github.com/lara-unb/guide_robot) | Framework to LARA's guide robot | — | — | 2015-03-16 |
+| [sensors](https://github.com/lara-unb/sensors) | Drivers for LARA sensors | — | — | 2013-04-12 |
+
+</details>
 
 ## Participe
 

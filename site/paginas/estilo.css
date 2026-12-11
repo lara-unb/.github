@@ -1,0 +1,20 @@
+:root, [data-md-color-scheme="default"] {
+  --md-primary-fg-color: #0b2a4a;
+  --md-primary-fg-color--light: #1f4f7f;
+  --md-primary-fg-color--dark: #08202f;
+  --md-accent-fg-color: #007aa5;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #0b2a4a;
+  --md-accent-fg-color: #7fd1ae;
+}
+.lara-botoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: .8rem; margin: 1.2rem 0 1.6rem; }
+.lara-botoes a { display: block; padding: 1rem 1.1rem; border-radius: .5rem; background: #0b2a4a; color: #fff !important; text-decoration: none; }
+.lara-botoes a:hover { background: #007aa5; }
+.lara-botoes a strong { display: block; font-size: 1.05rem; margin-bottom: .25rem; }
+.lara-botoes a span { font-size: .78rem; opacity: .9; }
+.lara-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .6rem; margin: 1rem 0 1.4rem; text-align: center; }
+.lara-numeros div { border: 1px solid #cfd8e3; border-radius: .5rem; padding: .7rem .4rem; }
+.lara-numeros b { display: block; font-size: 1.6rem; color: #007aa5; }
+.lara-numeros small { font-size: .72rem; }
+.md-typeset img.print { border: 1px solid #cfd8e3; border-radius: .3rem; }

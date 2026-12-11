@@ -135,7 +135,7 @@ def conferir_sentinela(repositorio, arquivo_workflow, hoje):
     ninguém. Por isso esta conferência olha a situação do workflow e a data da última execução.
 
     Args:
-        repositorio: dono/nome do repositório sentinela, por exemplo Lara-UnB-Staging/modelo-repositorio.
+        repositorio: dono/nome do repositório sentinela, por exemplo lara-unb/modelo-repositorio.
         arquivo_workflow: nome do arquivo do workflow, por exemplo qualidade.yml.
         hoje: data de referência.
 
@@ -180,7 +180,7 @@ def relatorio(itens, resultados, hoje):
     Returns:
         Texto em Markdown com os itens que pedem ação primeiro e depois a tabela completa.
     """
-    repositorio = os.environ.get("GITHUB_REPOSITORY", "Lara-UnB-Staging/.github")
+    repositorio = os.environ.get("GITHUB_REPOSITORY", "lara-unb/.github")
     linhas = [f"Conferência de {hoje:%d/%m/%Y}. Passo a passo em "
               f"[MANUTENCAO.md](https://github.com/{repositorio}/blob/main/MANUTENCAO.md).", ""]
     pendentes = [(i, a) for i, a in zip(itens, resultados) if a]
