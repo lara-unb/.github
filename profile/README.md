@@ -38,10 +38,11 @@ Nome em minúsculas, palavras separadas por hífen, começando pelo tipo:
 
 ## Repositórios
 
-**70 repositórios** · 13 com mudanças no último ano · atualizado em 11/12/2026
+**71 repositórios** · 14 com mudanças no último ano · atualizado em 11/12/2026
 
 | Repositório | O que é | Tipo | Qualidade | Última mudança |
 |---|---|---|---|---|
+| [modelo-repositorio](https://github.com/lara-unb/modelo-repositorio) | Modelo de repositório do LARA: README, licença, .gitignore, CHANGELOG, citação e verificação automática… | — | — | 2026-12-11 |
 | [Edubot_2026](https://github.com/lara-unb/Edubot_2026) | _sem descrição_ | — | — | 2026-12-10 |
 | [imu-clinical-bottlenecks](https://github.com/lara-unb/imu-clinical-bottlenecks) | Materiais complementares de uma revisão narrativa sobre os gargalos que limitam a confiança clínica de… | — | — | 2026-11-25 |
 | [ros-mcp-UR3-antigravity](https://github.com/lara-unb/ros-mcp-UR3-antigravity) | _sem descrição_ | — | — | 2026-11-19 |
