@@ -38,12 +38,16 @@ Nome em minúsculas, palavras separadas por hífen, começando pelo tipo:
 
 ## Repositórios
 
-**71 repositórios** · 15 com mudanças no último ano · atualizado em 11/12/2026
+**75 repositórios** · 19 com mudanças no último ano · atualizado em 12/12/2026
 
 ### Ativos no último ano
 
 | Repositório | O que é | Área | Qualidade | Última mudança |
 |---|---|---|---|---|
+| [projeto-leitor-imu](https://github.com/lara-unb/projeto-leitor-imu) | Leitura e gravação de ângulos de uma IMU pela porta serial. | Outros | [![Qualidade](https://github.com/lara-unb/projeto-leitor-imu/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-leitor-imu/actions/workflows/qualidade.yml) | 2026-12-11 |
+| [projeto-array](https://github.com/lara-unb/projeto-array) | código em c que percorre uma array | Outros | [![Qualidade](https://github.com/lara-unb/projeto-array/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-array/actions/workflows/qualidade.yml) | 2026-12-11 |
+| [projeto-teste](https://github.com/lara-unb/projeto-teste) | teste para validação de tutorial | Outros | [![Qualidade](https://github.com/lara-unb/projeto-teste/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-teste/actions/workflows/qualidade.yml) | 2026-12-11 |
+| [teste-tutorial](https://github.com/lara-unb/teste-tutorial) | teste tutorial | Outros | [![Qualidade](https://github.com/lara-unb/teste-tutorial/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/teste-tutorial/actions/workflows/qualidade.yml) | 2026-12-11 |
 | [modelo-repositorio](https://github.com/lara-unb/modelo-repositorio) | Modelo de repositório do LARA: README, licença, .gitignore, CHANGELOG, citação e verificação automática… | Laboratório e documentos | [![Qualidade](https://github.com/lara-unb/modelo-repositorio/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/modelo-repositorio/actions/workflows/qualidade.yml) | 2026-12-11 |
 | [imu_yostlab_basics](https://github.com/lara-unb/imu_yostlab_basics) | Biblioteca e guia básico para utilizar o IMU. | Movimento humano e sensores | — | 2026-12-11 |
 | [tutorial_documentacao_imu](https://github.com/lara-unb/tutorial_documentacao_imu) | _sem descrição_ | Movimento humano e sensores | — | 2026-12-11 |
@@ -195,10 +199,14 @@ Nome em minúsculas, palavras separadas por hífen, começando pelo tipo:
 
 </details>
 
-<details><summary><b>Outros</b> · 1 repositório, 0 ativos</summary>
+<details><summary><b>Outros</b> · 5 repositórios, 4 ativos</summary>
 
 | Repositório | O que é | Qualidade | Última mudança |
 |---|---|---|---|
+| [projeto-leitor-imu](https://github.com/lara-unb/projeto-leitor-imu) | Leitura e gravação de ângulos de uma IMU pela porta serial. | [![Qualidade](https://github.com/lara-unb/projeto-leitor-imu/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-leitor-imu/actions/workflows/qualidade.yml) | 2026-12-11 |
+| [projeto-array](https://github.com/lara-unb/projeto-array) | código em c que percorre uma array | [![Qualidade](https://github.com/lara-unb/projeto-array/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-array/actions/workflows/qualidade.yml) | 2026-12-11 |
+| [projeto-teste](https://github.com/lara-unb/projeto-teste) | teste para validação de tutorial | [![Qualidade](https://github.com/lara-unb/projeto-teste/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-teste/actions/workflows/qualidade.yml) | 2026-12-11 |
+| [teste-tutorial](https://github.com/lara-unb/teste-tutorial) | teste tutorial | [![Qualidade](https://github.com/lara-unb/teste-tutorial/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/teste-tutorial/actions/workflows/qualidade.yml) | 2026-12-11 |
 | [Jumpo_Draft](https://github.com/lara-unb/Jumpo_Draft) | _sem descrição_ | — | 2022-12-06 |
 
 </details>
