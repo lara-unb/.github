@@ -107,8 +107,8 @@
 
 - nome: Token do robô de proteção (LARA_PROTECAO_TOKEN)
   tipo: sistema
-  onde: "secret do repositório .github, usado por .github/workflows/protecao.yml"
-  revisar: 2027-03-01
+  onde: "secret do repositório .github, usado por .github/workflows/protecao.yml (token fine-grained LARA proteção, criado em 12/12/2026)"
+  vence: 2027-12-13
   fonte: https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
   se_parar: "Repositórios novos deixam de ser protegidos sozinhos (o robô só avisa). Um dono da organização gera um token novo (MANUTENCAO.md, seção Robô de proteção), troca o segredo e anota aqui a nova data em vence."
   bloqueia: não
