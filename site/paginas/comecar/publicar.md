@@ -26,11 +26,18 @@ Serve um projeto em que você está trabalhando ou qualquer código que tenha.
 
 A `main` só recebe mudanças por *pull request*. Por isso o código entra numa *branch*:
 
-1. No repositório novo, clique em **Add file** → **Upload files** e arraste os arquivos do projeto. **Não envie**
-   senhas, `.env` com valores reais, dados de pacientes nem arquivos gerados (`build/`, `__pycache__/`).
-2. Em *Commit changes*, marque **Create a new branch for this commit and start a pull request** e clique em
-   **Propose changes**.
-3. Na tela seguinte, clique em **Create pull request**.
+1. No repositório novo, clique em **Add file** → **Upload files**.
+2. Abra a pasta do seu projeto no computador, selecione **tudo o que está dentro dela** (arquivos e subpastas) e
+   arraste para a página. Não arraste a pasta de fora: se arrastar, tudo fica dentro de uma pasta a mais, longe do
+   README. **Não envie** senhas, `.env` com valores reais, dados de pacientes nem arquivos gerados (`build/`,
+   `__pycache__/`).
+3. Se o seu projeto já tem um `README.md`, pode enviar junto: ele substitui o do modelo, e o aviso do passo 3 diz se
+   falta alguma seção.
+4. Embaixo, em *Commit changes*, há duas opções. Escolha a **segunda**, **Create a new branch for this commit and start
+   a pull request**, e clique em **Propose changes**. A primeira, *Commit directly to the main branch*, não funciona,
+   porque a `main` é protegida.
+5. Na tela seguinte, o GitHub abre um texto com perguntas (*O que muda*, *Como testei*). Responda em uma linha cada,
+   se souber; pode deixar em branco. Depois clique em **Create pull request**.
 
 ## Passo 3 — Ler o aviso da verificação
 

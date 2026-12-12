@@ -18,13 +18,21 @@ trabalhos dos nossos projetos de robótica, automação, controle e engenharia d
 
 <sub>Na foto, um dos robôs humanoides NAO do laboratório.</sub>
 
+<br clear="right">
+
+<p align="center">
+  <a href="https://{{ORG}}.github.io/"><img src="https://raw.githubusercontent.com/{{ORG}}/.github/main/profile/guia.svg" alt="Guia do LARA em {{ORG}}.github.io: passo a passo com imagens, mensagens prontas para a IA e as regras explicadas. Clique para abrir." width="100%"></a>
+</p>
+
 ## Publicar um projeto em 5 passos
 
 1. **Crie a partir do [modelo](https://github.com/{{ORG}}/modelo-repositorio)**: *Use this template* → *Create a new
    repository*. Em *Owner* escolha `{{ORG}}`, comece o nome pelo tipo (veja abaixo) e deixe **Public**: ao trocar o
    *Owner*, o GitHub muda para *Private* sozinho.
-2. **Envie o código numa branch**: *Add file* → *Upload files*, marque *Create a new branch* e clique em *Create pull
-   request*. A `main` só recebe mudanças por *pull request*.
+2. **Envie o código numa branch**: *Add file* → *Upload files* e arraste **o que está dentro** da pasta do projeto, não
+   a pasta de fora. Embaixo, escolha a segunda opção, *Create a new branch...*, e clique em *Propose changes*. Na tela
+   seguinte, responda em uma linha as perguntas do texto, se souber, e clique em *Create pull request*. A `main` só
+   recebe mudanças por *pull request*.
 3. **Leia o aviso no pull request**: em um ou dois minutos a verificação comenta o que falta, com links que já abrem
    o arquivo certo na sua branch.
 4. **Documente com a IA**: o README do modelo já traz os títulos e um `[PREENCHER]` embaixo de cada um. Copie a

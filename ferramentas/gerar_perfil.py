@@ -150,7 +150,7 @@ def linha(org, r, token, area=None):
 
 
 def tabela(org, token, areas):
-    """Monta a tabela dos repositórios ativos e, abaixo, todos os repositórios agrupados por área.
+    """Monta a tabela dos repositórios ativos e o link para a lista completa.
 
     Ativo é o repositório não arquivado com mudança nos últimos ``ATIVO_DIAS`` dias.
 
@@ -160,7 +160,7 @@ def tabela(org, token, areas):
         areas: Áreas lidas por ``ler_areas``.
 
     Returns:
-        Texto em Markdown com o resumo, a tabela dos ativos e uma lista recolhida por área.
+        Texto em Markdown com o resumo, a tabela dos ativos e o link para todos os repositórios.
     """
     agora = datetime.now(timezone.utc)
     repos = [r for r in repositorios(org, token) if r["name"] != ".github" and not r.get("fork")]
@@ -173,15 +173,8 @@ def tabela(org, token, areas):
         partes += ["### Ativos no último ano", "",
                    "| Repositório | O que é | Área | Qualidade | Última mudança |", "|---|---|---|---|---|"]
         partes += [linha(org, r, token, area_de(r, areas)) for r in ativos]
-    partes += ["", "### Todos, por área", ""]
-    cab = ["| Repositório | O que é | Qualidade | Última mudança |", "|---|---|---|---|"]
-    for nome in [a[0] for a in areas] + ["Outros"]:
-        grupo = [r for r in repos if area_de(r, areas) == nome]
-        if not grupo:
-            continue
-        vivos = sum(1 for r in grupo if r in ativos)
-        partes += [f"<details><summary><b>{nome}</b> · {len(grupo)} {'repositório' if len(grupo) == 1 else 'repositórios'}, {vivos} {'ativo' if vivos == 1 else 'ativos'}</summary>", ""]
-        partes += cab + [linha(org, r, token) for r in grupo] + ["", "</details>", ""]
+    partes += ["", "Todos os repositórios, inclusive os parados: "
+               f"[lista completa](https://github.com/orgs/{org}/repositories)."]
     return "\n".join(partes)
 
 

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="Guia do LARA em lara-unb.github.io: passo a passo com imagens, mensagens prontas para a IA e as regras explicadas. Clique para abrir.">
+  <style>@keyframes f0{0%,8.17%{opacity:0}11.18%,92.0%{opacity:1}100%{opacity:0}}@keyframes t0{0%,8.17%{opacity:.45}11.18%,92.0%{opacity:1}100%{opacity:.45}}.f0{animation:f0 11s ease-out infinite}.t0{animation:t0 11s ease-out infinite}@keyframes f1{0%,18.63%{opacity:0}21.64%,92.0%{opacity:1}100%{opacity:0}}@keyframes t1{0%,18.63%{opacity:.45}21.64%,92.0%{opacity:1}100%{opacity:.45}}.f1{animation:f1 11s ease-out infinite}.t1{animation:t1 11s ease-out infinite}@keyframes f2{0%,29.08%{opacity:0}32.09%,92.0%{opacity:1}100%{opacity:0}}@keyframes t2{0%,29.08%{opacity:.45}32.09%,92.0%{opacity:1}100%{opacity:.45}}.f2{animation:f2 11s ease-out infinite}.t2{animation:t2 11s ease-out infinite}@keyframes f3{0%,39.54%{opacity:0}42.55%,92.0%{opacity:1}100%{opacity:0}}@keyframes t3{0%,39.54%{opacity:.45}42.55%,92.0%{opacity:1}100%{opacity:.45}}.f3{animation:f3 11s ease-out infinite}.t3{animation:t3 11s ease-out infinite}@keyframes f4{0%,49.99%{opacity:0}53.0%,92.0%{opacity:1}100%{opacity:0}}@keyframes t4{0%,49.99%{opacity:.45}53.0%,92.0%{opacity:1}100%{opacity:.45}}.f4{animation:f4 11s ease-out infinite}.t4{animation:t4 11s ease-out infinite}@keyframes barra{0%{transform:scaleX(0.00)}11.18%{transform:scaleX(0.20)}21.64%{transform:scaleX(0.40)}32.09%{transform:scaleX(0.60)}42.55%{transform:scaleX(0.80)}53.0%{transform:scaleX(1.00)}92.0%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes selo{0%,60.440000000000005%{opacity:0;transform:translateY(6px)}63.45%,92.0%{opacity:1;transform:none}100%{opacity:0}}.barra{transform-box:fill-box;transform-origin:left center;animation:barra 11s ease-out infinite}.selo{transform-box:fill-box;animation:selo 11s ease-out infinite}@keyframes seta{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}.seta{animation:seta 1.6s ease-in-out infinite}@keyframes pulso{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}.pulso{transform-box:fill-box;transform-origin:center;animation:pulso 2.4s ease-out infinite}@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08202f"/>
+      <stop offset="0.55" stop-color="#0a4a6e"/>
+      <stop offset="1" stop-color="#007aa5"/>
+    </linearGradient>
+    <pattern id="grade" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0.5H0.5V32" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1" shape-rendering="crispEdges"/>
+    </pattern>
+    <clipPath id="borda"><rect width="1280" height="300" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#borda)">
+    <rect width="1280" height="300" fill="url(#fundo)"/>
+    <rect width="1280" height="300" fill="url(#grade)"/>
+  </g>
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
+  <text x="64" y="76" font-family="Consolas, 'JetBrains Mono', Menlo, monospace" font-size="16" letter-spacing="3" fill="#7fd6f2">GUIA DO LARA</text>
+  <text x="62" y="138" font-size="52" font-weight="700" fill="#ffffff">lara-unb.github.io</text>
+  <text x="64" y="180" font-size="21" fill="#d6e4f0">Passo a passo com imagens, mensagens prontas</text>
+  <text x="64" y="208" font-size="21" fill="#d6e4f0">para a IA e as regras explicadas em português.</text>
+  <rect class="pulso" x="64" y="230" width="214" height="46" rx="23" fill="none" stroke="#7fd6f2" stroke-width="2"/>
+  <rect x="64" y="230" width="214" height="46" rx="23" fill="#7fd6f2"/>
+  <text x="92" y="260" font-size="20" font-weight="700" fill="#08202f">Abrir o guia</text>
+  <g class="seta" fill="none" stroke="#08202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M226 253 H250 M241 244 L250 253 L241 262"/></g>
+  <rect x="760" y="34" width="456" height="236" rx="12" fill="#06192a" fill-opacity=".55" stroke="#7fd6f2" stroke-opacity=".35"/>
+  <circle cx="784" cy="56" r="5" fill="#ffffff" fill-opacity=".25"/><circle cx="802" cy="56" r="5" fill="#ffffff" fill-opacity=".25"/><circle cx="820" cy="56" r="5" fill="#ffffff" fill-opacity=".25"/>
+  <text x="842" y="61" font-family="Consolas, 'JetBrains Mono', Menlo, monospace" font-size="14" fill="#9fb6cc">publicar o meu projeto</text>
+  <g class="selo"><rect x="1080" y="44" width="122" height="24" rx="12" fill="#2ea043"/><text x="1141" y="61" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">tudo certo</text></g>
+  <rect x="761" y="78" width="454" height="4" fill="#ffffff" fill-opacity=".08"/>
+  <rect class="barra" x="761" y="78" width="454" height="4" fill="#7fd6f2"/>
+  <circle cx="796" cy="112" r="10" fill="none" stroke="#7fd6f2" stroke-opacity=".5" stroke-width="2"/>
+  <g class="f0"><circle cx="796" cy="112" r="11" fill="#7fd6f2"/><path d="M790.5 112 L794.5 116 L801.5 107.5" fill="none" stroke="#08202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="t0" x="820" y="118" font-size="18" fill="#eef4fa">Criar a partir do modelo</text>
+  <circle cx="796" cy="144" r="10" fill="none" stroke="#7fd6f2" stroke-opacity=".5" stroke-width="2"/>
+  <g class="f1"><circle cx="796" cy="144" r="11" fill="#7fd6f2"/><path d="M790.5 144 L794.5 148 L801.5 139.5" fill="none" stroke="#08202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="t1" x="820" y="150" font-size="18" fill="#eef4fa">Enviar o código numa branch</text>
+  <circle cx="796" cy="176" r="10" fill="none" stroke="#7fd6f2" stroke-opacity=".5" stroke-width="2"/>
+  <g class="f2"><circle cx="796" cy="176" r="11" fill="#7fd6f2"/><path d="M790.5 176 L794.5 180 L801.5 171.5" fill="none" stroke="#08202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="t2" x="820" y="182" font-size="18" fill="#eef4fa">Ler o aviso no pull request</text>
+  <circle cx="796" cy="208" r="10" fill="none" stroke="#7fd6f2" stroke-opacity=".5" stroke-width="2"/>
+  <g class="f3"><circle cx="796" cy="208" r="11" fill="#7fd6f2"/><path d="M790.5 208 L794.5 212 L801.5 203.5" fill="none" stroke="#08202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="t3" x="820" y="214" font-size="18" fill="#eef4fa">Documentar com a IA</text>
+  <circle cx="796" cy="240" r="10" fill="none" stroke="#7fd6f2" stroke-opacity=".5" stroke-width="2"/>
+  <g class="f4"><circle cx="796" cy="240" r="11" fill="#7fd6f2"/><path d="M790.5 240 L794.5 244 L801.5 235.5" fill="none" stroke="#08202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text class="t4" x="820" y="246" font-size="18" fill="#eef4fa">Juntar quando ficar verde</text>
+  </g>
+</svg>
