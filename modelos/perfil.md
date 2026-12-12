@@ -3,26 +3,46 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/{{ORG}}/.github/blob/main/POLITICA.md"><img alt="Política dos repositórios" src="https://img.shields.io/badge/pol%C3%ADtica-dos%20reposit%C3%B3rios-007aa5?style=for-the-badge"></a>
-  <a href="https://github.com/{{ORG}}/.github/blob/main/CHECKLIST.md"><img alt="Checklist" src="https://img.shields.io/badge/checklist-17%20itens-08202f?style=for-the-badge"></a>
-  <a href="https://github.com/{{ORG}}/.github/blob/main/CONTRIBUTING.md"><img alt="Como contribuir" src="https://img.shields.io/badge/como-contribuir-2b6cb0?style=for-the-badge"></a>
+  <a href="https://{{ORG}}.github.io/"><img alt="Guia do LARA" src="https://img.shields.io/badge/guia-passo%20a%20passo-007aa5?style=for-the-badge"></a>
+  <a href="https://github.com/{{ORG}}/.github/blob/main/CHECKLIST.md"><img alt="Checklist" src="https://img.shields.io/badge/checklist-17%20itens-0b2a4a?style=for-the-badge"></a>
+  <a href="https://github.com/{{ORG}}/.github/blob/main/POLITICA.md"><img alt="Política dos repositórios" src="https://img.shields.io/badge/pol%C3%ADtica-13%20regras-0b2a4a?style=for-the-badge"></a>
 </p>
 
-O **LARA** é um laboratório de pesquisa, desenvolvimento e inovação da Universidade de Brasília. Aqui ficam os
-códigos, tutoriais e trabalhos dos nossos projetos de robótica, automação, controle e engenharia de reabilitação.
+<img align="right" width="170" src="https://raw.githubusercontent.com/{{ORG}}/.github/main/profile/nao.jpg" alt="Robô humanoide NAO acenando">
 
-> Cada repositório deve permitir que **outra pessoa** — no semestre seguinte ou anos depois — entenda o projeto, rode e
-> continue o trabalho. As regras abaixo existem só para isso.
+O **LARA** é o Laboratório de Automação e Robótica da Universidade de Brasília. Aqui ficam os códigos, tutoriais e
+trabalhos dos nossos projetos de robótica, automação, controle e engenharia de reabilitação.
 
-## Comece aqui
+> Cada repositório deve permitir que **outra pessoa**, no semestre seguinte ou anos depois, entenda o projeto, rode e
+> continue o trabalho. As regras existem só para isso.
 
-| Eu quero… | Vá para |
+<sub>Na foto, o robô humanoide NAO, o mesmo modelo usado no laboratório. Foto: Anonimski, Wikimedia Commons, domínio
+público (CC0).</sub>
+
+## Publicar um projeto em 5 passos
+
+1. **Crie a partir do [modelo](https://github.com/{{ORG}}/modelo-repositorio)**: *Use this template* → *Create a new
+   repository*. Em *Owner* escolha `{{ORG}}`, comece o nome pelo tipo (veja abaixo) e deixe **Public**: ao trocar o
+   *Owner*, o GitHub muda para *Private* sozinho.
+2. **Envie o código numa branch**: *Add file* → *Upload files*, marque *Create a new branch* e clique em *Create pull
+   request*. A `main` só recebe mudanças por *pull request*.
+3. **Leia o aviso no pull request**: em um ou dois minutos a verificação comenta o que falta, com links que já abrem
+   o arquivo certo na sua branch.
+4. **Documente com a IA**: o README do modelo já traz os títulos e um `[PREENCHER]` embaixo de cada um. Copie a
+   [mensagem pronta do README](https://{{ORG}}.github.io/prompts/readme/) ou a
+   [de explicar o código](https://{{ORG}}.github.io/prompts/comentarios/), cole na IA junto com o README e o código, e
+   copie a resposta pelo **botão do bloco de código**.
+5. **Junte quando ficar verde**: *Merge pull request* → *Confirm merge*.
+
+O passo a passo com imagens está no [guia do LARA](https://{{ORG}}.github.io/comecar/publicar/).
+
+| Também quero… | Vá para |
 |---|---|
-| Um passo a passo com imagens, o que pedir à IA e os termos explicados | [site do LARA](https://{{ORG}}.github.io/) |
-| Criar um repositório novo já no padrão | [repositório modelo](https://github.com/{{ORG}}/modelo-repositorio) → **Use this template** |
+| Começar do zero no GitHub e no laboratório | [Sou novo no LARA](https://{{ORG}}.github.io/comecar/novo/) |
+| Achar, entender e rodar o projeto de quem saiu | [Continuar um projeto](https://{{ORG}}.github.io/comecar/continuar/) |
 | Saber se o meu repositório está pronto | [checklist de 17 itens](https://github.com/{{ORG}}/.github/blob/main/CHECKLIST.md) |
 | Entender as regras e o porquê de cada uma | [política dos repositórios](https://github.com/{{ORG}}/.github/blob/main/POLITICA.md) |
-| Ligar a verificação automática no meu repositório | [como ativar a verificação](https://github.com/{{ORG}}/.github/blob/main/CONTRIBUTING.md#verificação-automática) |
+| Ligar a verificação num repositório que já existe | [como ativar a verificação](https://github.com/{{ORG}}/.github/blob/main/CONTRIBUTING.md#verificação-automática) |
 
 ## Como nomeamos os repositórios
 

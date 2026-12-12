@@ -91,7 +91,9 @@ compila o pacote e roda os testes num contêiner limpo, inclusive em ROS 1.
 
 ## Usando IA para documentar
 
-Pode usar. Há uma lista testada do [que pedir à IA](https://github.com/lara-unb/.github/blob/main/prompts/README.md) para escrever o README e explicar o código, com as suas palavras.
+Pode usar. Há mensagens prontas e testadas para a IA [preencher o README](https://github.com/lara-unb/.github/blob/main/prompts/README.md)
+e [explicar o código](https://github.com/lara-unb/.github/blob/main/prompts/comentarios.md): copie, cole junto com o
+README e o código, e copie a resposta pelo botão do bloco de código.
 Revise sempre o que a IA escreveu: o que vai para o repositório é responsabilidade de quem faz o *commit*.
 Nunca cole senhas, tokens ou dados de pacientes no assistente.
 
