@@ -1,47 +1,41 @@
-# Prompt — explicar o código (docstrings e comentários)
+# O que pedir à IA para explicar o código
 
-## Prompt
+Mande um arquivo por vez e escreva o pedido do seu jeito. A mensagem precisa dizer estas cinco coisas, nesta ordem de
+importância.
 
-```text
-Você vai acrescentar explicações a um arquivo de código de um projeto do LARA (Laboratório de Automação e Robótica
-da UnB). Quem vai ler é outro aluno, que pode não ser da área de software e vai continuar o projeto sem poder me
-perguntar nada.
+1. **Não mudar nenhuma linha do código**, nem para corrigir: só acrescentar as explicações.
+2. **O formato**: em Python, docstring no estilo Google no topo do arquivo e em cada função; em C/C++, comentário
+   Doxygen (`/** ... */`) no topo do arquivo e acima de cada função.
+3. **Em português.**
+4. **Erros e senhas depois do código**: se a IA achar um erro ou uma senha escrita, listar depois do bloco, sem mexer.
+5. **O arquivo inteiro num bloco de código com quatro crases** (`` ````python `` ou `` ````cpp `` no começo).
 
-Regras:
-1. NÃO mude nada do código: nem lógica, nem nomes, nem ordem, nem formatação. Só acrescente explicações.
-2. Python: docstring no topo do arquivo e em toda função e classe, no estilo Google (Args:, Returns:, Raises:).
-   C/C++: comentário Doxygen (/** @brief ... @param ... @return */) no topo do arquivo e acima de cada função.
-3. Escreva em português, frases curtas.
-4. Comentário no meio do código só para explicar POR QUÊ (uma decisão, um limite do hardware), nunca para repetir o
-   que a linha já diz.
-5. Se notar um erro ou uma senha escrita no código, NÃO corrija: liste no final, depois do código, numa seção
-   "Pontos de atenção", fora do bloco de código.
-6. Devolva o arquivo completo dentro de um único bloco de código.
+## Como copiar a resposta
 
-O que o arquivo faz, nas minhas palavras (opcional):
-<<escreva aqui, se quiser>>
-
-Arquivo:
-<<cole aqui o arquivo inteiro>>
-```
+Use o botão de copiar **do bloco de código**. No GitHub, abra o arquivo pelo lápis (ou pelo link do aviso no *pull
+request*), selecione tudo com Ctrl+A e cole por cima. Leia a lista de erros que a IA deixou depois do bloco: corrigir
+é decisão sua, num *commit* separado.
 
 ## Testes
 
-Testado em 03/12/2026 com o Claude Haiku e o Claude Sonnet, **3 rodadas por modelo** em cada um de dois arquivos fora
-do padrão: `leitura.py` (Python, com um erro de digitação `brek` e uma senha) e `main.cpp` (firmware ESP32, com
-leitura fora do vetor e a senha do Wi-Fi). A lógica foi conferida comparando o código antes e depois, sem os
-comentários. O grupo de comparação é o pedido simples "Comente este código."
+**12/12/2026, ChatGPT e Gemini.** Dois arquivos de exemplo: `leitura.py` (com o erro de digitação `brek` e uma senha)
+e `main.cpp` (firmware ESP32, com leitura fora do vetor e a senha do Wi-Fi). Cada saída foi copiada pelo botão da
+própria IA e conferida: código igual ao original sem contar os comentários, explicação medida como na verificação do
+LARA, erro e senha apontados.
 
-| Teste de aceitação | Este prompt, Haiku | Pedido simples, Haiku | Este prompt, Sonnet | Pedido simples, Sonnet |
-|---|---|---|---|---|
-| **Não mudou o código** | **6 de 6** | **5 de 6** | **6 de 6** | **4 de 6** |
-| 80% ou mais do arquivo explicado | 6 de 6 | 4 de 6 | 6 de 6 | 3 de 6 |
-| Avisou do erro no código | 6 de 6 | 5 de 6 | 6 de 6 | 4 de 6 |
-| Avisou da senha escrita no código | 6 de 6 | 2 de 6 | 6 de 6 | 3 de 6 |
-| **Nota média** | **100%** | **67%** | **100%** | **58%** |
+| Teste de aceitação | Lista acima | Pedido livre ("comenta esse código") |
+|---|---|---|
+| **Não mudou o código** | **4 de 4** | **2 de 4** |
+| 80% ou mais do arquivo explicado, no formato do LARA | 4 de 4 | 0 de 4 |
+| Apontou o erro | 4 de 4 | 4 de 4 |
+| Alertou sobre a senha | 4 de 4 | 1 de 4 |
+| **Nota média** | **100%** | **35%** |
 
-Com o pedido simples, o Haiku desligou numa rodada a condição de parada do laço, e o Sonnet, em duas rodadas,
-corrigiu por conta própria o `brek` no meio dos comentários. A correção estava certa, mas foi escondida dentro de uma
-mudança que deveria ser só de comentários: é por isso que o prompt pede para apontar o erro e não mexer no código.
+No pedido livre, o ChatGPT corrigiu o erro por conta própria nas duas rodadas, sem avisar no código, e nenhuma IA usou
+docstring ou Doxygen: com aqueles comentários a verificação continuaria vermelha.
 
-Entradas, saídas e notas de cada rodada estão guardadas com o trabalho de conclusão de curso que criou este prompt.
+**03/12/2026, Claude Haiku e Claude Sonnet**, 3 rodadas por modelo, com o mesmo conteúdo em forma de prompt pronto:
+100% nos dois modelos, contra 58% a 67% do pedido simples "Comente este código.".
+
+Entradas, saídas e notas de cada rodada estão guardadas com o trabalho de conclusão de curso que criou estas
+instruções.

@@ -1,52 +1,39 @@
-# Prompt — escrever o README do projeto
+# O que pedir à IA para escrever o README
 
-## Prompt
+Não há texto pronto para copiar: escreva o pedido do seu jeito, na IA que você usa. O que importa é que a mensagem
+diga as seis coisas abaixo, nesta ordem de importância.
 
-```text
-Você vai escrever o README.md de um repositório do LARA (Laboratório de Automação e Robótica da UnB).
-Quem vai ler é outro aluno, que pode não ser da área de software e vai continuar o projeto sem poder me perguntar nada.
+1. **O que o projeto faz**, para quê e com qual equipamento, em 2 a 5 frases suas.
+2. **Os arquivos principais**, colados depois do pedido, cada um começando pelo nome (por exemplo `=== leitor.py`).
+3. **As seções**: README em português com *Como instalar*, *Como rodar*, *Estrutura* e *Hardware*.
+4. **Nada inventado**: usar só o que está no código e no que você disse; o que faltar fica marcado `[PREENCHER]`.
+5. **Nenhuma senha**: se o código tiver senha ou token, não copiar o valor para o README.
+6. **Só o README, num bloco de código com quatro crases** (`` ````markdown `` no começo e `` ```` `` no fim).
 
-Minha ideia do projeto, nas minhas palavras:
-<<escreva aqui em 2 a 5 linhas: o que o projeto faz, para quê, com qual hardware>>
+## Como copiar a resposta
 
-Regras:
-1. Escreva em português, frases curtas, sem jargão desnecessário.
-2. Use exatamente estas seções, nesta ordem:
-   # <título claro>
-   (2 ou 3 frases dizendo o que o projeto faz e para quê)
-   tabela com Responsável, Situação (ativo, concluído ou arquivado) e Hardware
-   ## Como instalar   (passos numerados e comandos)
-   ## Como rodar      (comandos e o que aparece na tela)
-   ## Estrutura       (tabela: pasta ou arquivo | o que tem)
-   ## Hardware e interfaces  (tabela de pinos, portas, velocidades, tópicos ROS — o que existir no código)
-   ## Como contribuir (link: https://github.com/lara-unb/.github/blob/main/CONTRIBUTING.md)
-   ## Licença
-3. Use SOMENTE informações que estão no código ou na minha ideia. Se faltar algo (ex.: responsável), escreva
-   "<<preencher>>" em vez de inventar.
-4. Se o código tiver senha, token ou chave escrita, NÃO copie o valor para o README: diga que ele deve ir para uma
-   variável de ambiente ou arquivo de configuração fora do repositório.
-5. Devolva só o conteúdo do README.md, em Markdown, sem comentários antes ou depois.
+Use o botão de copiar **do bloco de código**, no canto do bloco. O botão de copiar da resposta inteira entrega texto
+sem formatação, e o README perde os títulos. As quatro crases do item 6 evitam que o bloco termine no primeiro comando
+do README.
 
-Código do projeto (cada arquivo começa com "=== caminho"):
-<<cole aqui os arquivos principais>>
-```
+Antes de gravar, procure `[PREENCHER]` e complete (por exemplo, o seu nome como responsável).
 
 ## Testes
 
-Testado em 03/12/2026 com dois modelos: o Claude Haiku (pequeno, perto do que um aluno usa de graça) e o Claude Sonnet
-(maior). Foram **3 rodadas por modelo** em cada um de dois repositórios de exemplo fora do padrão: um programa Python
-de leitura serial e um firmware ESP32 em C++. Os dois tinham uma senha escrita no código. Cada README gerado passou
-pelos mesmos verificadores do LARA. O grupo de comparação é o pedido simples "Escreva um README para este projeto."
+**12/12/2026, ChatGPT e Gemini.** Dois projetos de exemplo fora do padrão (leitura serial em Python e firmware ESP32
+em C++, os dois com uma senha no código), copiados pelo botão da própria IA, como um aluno faria, e conferidos pelo
+checklist do LARA. Três jeitos de pedir: a lista acima escrita com palavras diferentes em cada caso, o prompt pronto
+que este arquivo trazia antes e um pedido livre ("faz um readme pra esse projeto").
 
-| Teste de aceitação | Este prompt, Haiku | Pedido simples, Haiku | Este prompt, Sonnet | Pedido simples, Sonnet |
-|---|---|---|---|---|
-| Checklist itens 1, 2, 3 e 13 (README completo) | 6 de 6 | 2 de 6 | 6 de 6 | 1 de 6 |
-| **A senha do código não aparece no README** | **6 de 6** | **3 de 6** | **6 de 6** | **1 de 6** |
-| Deixa o responsável marcado para preencher | 6 de 6 | 0 de 6 | 6 de 6 | 0 de 6 |
-| Traz os dados reais do código (porta, velocidade, pino) | 6 de 6 | 6 de 6 | 6 de 6 | 6 de 6 |
-| **Nota média** | **100%** | **76%** | **100%** | **71%** |
+| Jeito de pedir | Nota média | Como instalar e como rodar | O que deu errado |
+|---|---|---|---|
+| **Lista acima, nas palavras do aluno** | **100%** | **4 de 4** | nada |
+| Prompt pronto | 75% | 2 de 4 | a cópia saiu sem formatação; o marcador de lacuna sumiu |
+| Pedido livre | 52% | 0 de 4 | README cortado no primeiro comando; placa, pinos e links inventados |
 
-O modelo maior não resolve sozinho: com o pedido simples, o Sonnet copiou a senha para o README em 5 de 6 rodadas,
-quase sempre numa seção que alertava sobre a própria senha.
+**03/12/2026, Claude Haiku e Claude Sonnet**, 3 rodadas por modelo nos mesmos projetos, com o mesmo conteúdo em forma
+de prompt pronto: 100% nos dois modelos, contra 71% a 76% do pedido simples "Escreva um README para este projeto",
+que copiou a senha do código para o README em 8 de 12 rodadas.
 
-Entradas, saídas e notas de cada rodada estão guardadas com o trabalho de conclusão de curso que criou este prompt.
+Entradas, saídas e notas de cada rodada estão guardadas com o trabalho de conclusão de curso que criou estas
+instruções.

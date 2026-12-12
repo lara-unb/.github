@@ -18,7 +18,7 @@ códigos, tutoriais e trabalhos dos nossos projetos de robótica, automação, c
 
 | Eu quero… | Vá para |
 |---|---|
-| Um passo a passo com imagens, os prompts prontos e os termos explicados | [site do LARA](https://lara-unb.github.io/) |
+| Um passo a passo com imagens, o que pedir à IA e os termos explicados | [site do LARA](https://lara-unb.github.io/) |
 | Criar um repositório novo já no padrão | [repositório modelo](https://github.com/lara-unb/modelo-repositorio) → **Use this template** |
 | Saber se o meu repositório está pronto | [checklist de 17 itens](https://github.com/lara-unb/.github/blob/main/CHECKLIST.md) |
 | Entender as regras e o porquê de cada uma | [política dos repositórios](https://github.com/lara-unb/.github/blob/main/POLITICA.md) |

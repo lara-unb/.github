@@ -91,7 +91,7 @@ compila o pacote e roda os testes num contêiner limpo, inclusive em ROS 1.
 
 ## Usando IA para documentar
 
-Pode usar — e há [prompts prontos e testados](https://github.com/lara-unb/.github/blob/main/prompts/README.md) para escrever o README e explicar o código.
+Pode usar. Há uma lista testada do [que pedir à IA](https://github.com/lara-unb/.github/blob/main/prompts/README.md) para escrever o README e explicar o código, com as suas palavras.
 Revise sempre o que a IA escreveu: o que vai para o repositório é responsabilidade de quem faz o *commit*.
 Nunca cole senhas, tokens ou dados de pacientes no assistente.
 

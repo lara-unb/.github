@@ -225,7 +225,8 @@ def itens_readme(raiz):
         novo_item("1", "README explica o que é o projeto", "obrigatório",
                   bool(readme) and palavras >= 40 and not do_modelo, detalhe_1,
                   "Troque o título 'Nome do projeto' e o parágrafo de exemplo do modelo por 2 ou 3 frases sobre o "
-                  "que o seu projeto faz e para quê; o prompt do README faz isso por você."
+                  "que o seu projeto faz e para quê. Dá para pedir a uma IA: veja o que pedir no site do LARA, "
+                  "em Pedir à IA."
                   if do_modelo else
                   "Crie o README.md a partir do modelo do LARA e escreva 2 ou 3 frases sobre o que o projeto "
                   "faz e para quê."),

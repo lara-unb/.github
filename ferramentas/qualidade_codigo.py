@@ -608,8 +608,8 @@ def resumo(res):
         if novo and novo["sem_explicacao"]:
             linhas_md += ["", "Como explicar: em Python, uma docstring logo abaixo do `def` (`\"\"\"Lê o sensor e "
                               "devolve a temperatura em °C.\"\"\"`); em C/C++, um bloco `/** ... */` logo acima da "
-                              "função. Exemplos no guia de contribuição. Também dá para pedir a uma IA com o prompt "
-                              "`prompts/comentarios.md` do LARA."]
+                              "função. Exemplos no guia de contribuição. Também dá para pedir a uma IA: veja "
+                              "o que pedir em `prompts/comentarios.md` do LARA."]
     if c and c.get("exemplos"):
         linhas_md += ["", "### Vale conferir (C/C++)", ""] + [f"- `{g}`" for g in c["exemplos"]]
     linhas_md += ["", "Para ver os detalhes no seu computador: `pip install flake8 pylint` e rode `flake8 .` e "

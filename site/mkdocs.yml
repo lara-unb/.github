@@ -61,10 +61,10 @@ nav:
       - Checklist: regras/checklist.md
       - Como contribuir: regras/contribuir.md
       - Código de conduta: regras/conduta.md
-  - Prompts:
-      - Como pedir à IA: prompts/index.md
-      - Prompt do README: prompts/readme.md
-      - Prompt dos comentários: prompts/comentarios.md
+  - Pedir à IA:
+      - Como pedir: prompts/index.md
+      - README: prompts/readme.md
+      - Explicar o código: prompts/comentarios.md
   - Termos explicados: termos.md
   - Decisões: decisoes/index.md
   - Manutenção:

@@ -6,9 +6,9 @@ regra lá, o site muda junto na próxima atualização (todo dia e a cada mudan�
 
 | Peça | Onde mudar |
 |---|---|
-| Páginas "Começar", termos e prompts | `site/paginas/` em lara-unb/.github |
+| Páginas "Começar", termos e "Como pedir à IA" | `site/paginas/` em lara-unb/.github |
 | Política, checklist, guia de contribuição, conduta, manutenção | os arquivos de mesmo nome na raiz de lara-unb/.github |
-| Prompts | `prompts/` em lara-unb/.github |
+| O que pedir à IA (README e explicação do código) | `prompts/` em lara-unb/.github |
 | Validades | `validades.yml` em lara-unb/.github |
 | Montagem e publicação | `ferramentas/montar_site.py` e o workflow do repositório lara-unb.github.io |
 
