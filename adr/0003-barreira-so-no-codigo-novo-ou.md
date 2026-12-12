@@ -19,7 +19,7 @@ A verificação compara com a base do pull request e barra função, classe ou a
 
 ## Evidência
 
-Testes na organização de teste: barrou a função alterada e a nova; não barrou a função antiga intocada (exemplo-sensor, PR #2; exemplo-ros1, PR #1). No formulário do LARA, uma das quatro respostas concordou totalmente que "regras demais" a fariam abandonar o GitHub do laboratório.
+Testes na organização de teste: barrou a função alterada e a nova; não barrou a função antiga intocada (exemplo-sensor, PR #2; exemplo-ros1, PR #1). No formulário do LARA (10 respostas), "regras demais me fariam deixar de usar o GitHub do LARA" dividiu: 3 concordam, 3 ficaram neutros e 4 discordam.
 
 ## Consequências
 

@@ -19,7 +19,7 @@ Três níveis, aplicados pela ferramenta `protecao.py`, com exceção de adminis
 
 ## Evidência
 
-Formulário do LARA: a verificação que mostra o que falta teve mediana 5; esperar a revisão de outra pessoa dividiu opiniões (uma resposta em 1, 3, 4 e 5). Na organização de teste, o envio direto na main foi recusado e o autor juntou o próprio PR depois da verificação verde.
+Formulário do LARA (10 respostas): 9 de 10 concordam que a verificação que mostra o que falta ajudaria, e 8 de 10 concordam que esperar a revisão de outra pessoa atrasaria o trabalho. Na organização de teste, o envio direto na main foi recusado e o autor juntou o próprio PR depois da verificação verde.
 
 ## Consequências
 
