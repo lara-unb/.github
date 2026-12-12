@@ -7,7 +7,7 @@ hide:
 <div class="lara-hero">
 <div class="lara-hero__texto">
 <p class="lara-rotulo">Laboratório de Automação e Robótica · UnB</p>
-<h1>Projetos que <span class="lara-destaque">continuam</span> depois que você se forma</h1>
+<h1><span class="lara-linha">Projetos que <span class="lara-destaque">continuam</span>,</span> <span class="lara-linha">soluções que mudam&nbsp;vidas</span></h1>
 <p>O LARA guarda no GitHub os códigos, tutoriais e trabalhos de robótica, automação, controle e engenharia de reabilitação. Este site explica, em português e sem jargão, como criar, documentar e continuar esses projetos, para que nenhum trabalho precise começar do zero.</p>
 <div class="lara-acoes">
 <a class="md-button md-button--primary" href="comecar/publicar/">Publicar o meu projeto</a>
