@@ -10,8 +10,8 @@ com **sim** ou **não**.
 
 | # | Pergunta | Nível | Auto. | Como cumprir rápido |
 |---|---|---|---|---|
-| 1 | O `README.md` explica em poucas linhas **o que é** o projeto e o seu contexto no LARA? | Obrigatório | sim | Comece pelo README do [repositório modelo](https://github.com/lara-unb/modelo-repositorio) |
-| 2 | Há **passos para instalar e rodar** do zero (dependências, comandos)? | Obrigatório | sim | Seções "Como instalar" e "Como rodar" no README |
+| 1 | O `README.md` explica em poucas linhas **o que é** o projeto e o seu contexto no LARA? | Obrigatório | sim | Comece pelo README do [repositório modelo](https://github.com/lara-unb/modelo-repositorio) e troque cada `[PREENCHER]` do topo |
+| 2 | Há **passos para instalar e rodar** do zero (dependências, comandos)? | Obrigatório | sim | Seções "Como instalar" e "Como rodar" no README, sem `[PREENCHER]` |
 | 3 | A **estrutura de pastas** está resumida no README? | Recomendado | sim | Seção "Estrutura" com uma linha por pasta |
 | 4 | Há um arquivo **`LICENSE`** na raiz? | Obrigatório | sim | No GitHub: *Add file → Create new file → LICENSE → Choose a license template* |
 | 5a | O repositório tem **descrição** curta? | Obrigatório | sim | Engrenagem ao lado de *About* |

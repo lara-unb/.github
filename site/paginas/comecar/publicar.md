@@ -41,15 +41,35 @@ item tem um link que já abre o arquivo certo, na sua *branch*, para editar.
 
 ## Passo 4 — Documentar com a IA
 
-Escreva o pedido do seu jeito, na IA que você usa, dizendo o que está nas listas:
-[o que pedir para o README](../prompts/readme.md) e [o que pedir para explicar o código](../prompts/comentarios.md).
+O site tem uma mensagem pronta para cada tarefa. Abra a página, clique no botão de copiar do bloco e cole na IA que
+você usa.
 
-1. Peça a resposta **num bloco de código com quatro crases** e copie pelo **botão de copiar do bloco**.
-2. No aviso, clique no link do arquivo (README ou código). Selecione tudo com **Ctrl+A** e cole por cima.
-3. Complete o que a IA marcou com `[PREENCHER]`, por exemplo o seu nome como responsável.
-4. Clique em **Commit changes** e deixe marcado *Commit directly to the …* com o nome da sua *branch*.
+**README** — [mensagem pronta](../prompts/readme.md)
 
-A verificação roda de novo sozinha e o aviso se atualiza.
+1. Na mensagem, troque o parágrafo **O projeto** por 2 a 5 frases suas: o que faz, para quê e com qual equipamento.
+2. Depois da mensagem, cole o `README.md` do seu repositório (ele já vem do modelo, com um `[PREENCHER: ...]` embaixo
+   de cada título) e os arquivos principais do projeto.
+3. Copie a resposta pelo **botão do bloco de código**. No aviso, clique no link do README, selecione tudo com
+   **Ctrl+A** e cole por cima.
+4. Procure `[PREENCHER` e complete o que a IA não tinha como saber. Os do topo, de *Como instalar* e de *Como rodar*
+   impedem juntar; nas outras seções, complete o que souber ou apague a seção que não se aplica.
+
+**Código** — [mensagem pronta](../prompts/comentarios.md)
+
+1. Cole a mensagem e, depois dela, os arquivos que o aviso apontou, até três por vez.
+2. Copie cada arquivo pelo botão do bloco dele e cole por cima, pelo link de cada arquivo no aviso.
+
+!!! tip "Muitos arquivos de uma vez"
+    Se a sua IA trabalha direto na pasta do projeto (Copilot, Cursor, Claude Code), peça a explicação de todos os
+    arquivos de uma vez. Depois, no GitHub, abra a sua *branch*, clique em **Add file** → **Upload files**, arraste
+    as pastas do projeto e clique em **Commit changes**: os arquivos com o mesmo caminho são substituídos.
+
+**Exemplos do modelo** — o modelo traz `src/principal.py`, `tests/test_principal.py`, `config/config.example.yaml` e
+`requirements.txt` só como exemplo. Se o seu projeto não usa, apague-os pelos links da parte **Recomendado** do aviso,
+para que a IA e quem chegar depois não confundam com o seu código.
+
+Em cada arquivo, clique em **Commit changes** e deixe marcado *Commit directly to the …* com o nome da sua *branch*. A
+verificação roda de novo sozinha e o aviso se atualiza.
 
 ## Passo 5 — Juntar
 

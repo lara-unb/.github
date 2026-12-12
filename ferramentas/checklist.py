@@ -42,6 +42,11 @@ HARDWARE = re.compile(r"(?im)^#{1,4}.*(hardware|interface|t[oó]pico|topic|pinag
 CONFIG_REAL = re.compile(r"(?i)^(\.env|config\.(ya?ml|json|ini|toml)|settings\.(ya?ml|json|ini|toml)"
                          r"|secrets?\.(ya?ml|json))$")
 TEXTO_DO_MODELO = re.compile(r"(?m)^#\s*Nome do projeto\s*$|Em duas ou três frases: o que este projeto faz")
+LACUNA = re.compile(r"\[PREENCHER")
+SECOES_ESSENCIAIS = (None, "Como instalar", "Como rodar")
+EXEMPLOS_DO_MODELO = ("src/principal.py", "src/__init__.py", "tests/test_principal.py", "config/config.example.yaml",
+                      "requirements.txt")
+MARCA_EXEMPLO = "pelo trabalho do seu projeto"
 CONFIG_EXEMPLO = re.compile(r"(?i)(example|exemplo|sample|template|modelo)")
 CONVENCIONAL = re.compile(r"^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([^)]+\))?!?: .+")
 AMBIENTE = re.compile(r"(?im)^#{1,4}.*(ambiente testado|ambiente de teste|tested (on|environment)|compatibilidade"
@@ -213,32 +218,114 @@ def itens_readme(raiz):
     faltas = [nome for nome, padrao in (("falta 'Como instalar'", INSTALAR), ("falta 'Como rodar'", RODAR))
               if not padrao.search(texto)]
     docs_hw = bool(HARDWARE.search(texto)) or any((raiz / d).is_dir() for d in ("docs", "doc", "documentacao"))
-    do_modelo = bool(TEXTO_DO_MODELO.search(texto)) and \
-        not os.environ.get("GITHUB_REPOSITORY", "").endswith("/modelo-repositorio")
+    eh_modelo = os.environ.get("GITHUB_REPOSITORY", "").endswith("/modelo-repositorio")
+    do_modelo = bool(TEXTO_DO_MODELO.search(texto)) and not eh_modelo
+    todas = lacunas_do_readme(texto) if not eh_modelo else []
+    lacunas = [n for n, secao in todas if secao is None]
+    lacunas_2 = [n for n, secao in todas if secao in SECOES_ESSENCIAIS[1:]]
     if not readme:
         detalhe_1 = "sem README"
+        dica_1 = ("Crie o README.md a partir do modelo do LARA e escreva 2 ou 3 frases sobre o que o projeto faz "
+                  "e para quê.")
+    elif lacunas:
+        n = len(lacunas)
+        detalhe_1 = f"{n} lacuna{'s' if n > 1 else ''} [PREENCHER] no topo do README"
+        dica_1 = ("Troque cada [PREENCHER] do topo (nome, descrição e a tabela com contexto, responsável, situação e "
+                  "trabalho relacionado) pelo que ele pede. Dá para pedir a uma IA: a mensagem pronta está no site "
+                  "do LARA, em Pedir à IA.")
     elif do_modelo:
         detalhe_1 = "o README ainda tem o texto do modelo"
+        dica_1 = ("Troque o título 'Nome do projeto' e o parágrafo de exemplo do modelo por 2 ou 3 frases sobre o "
+                  "que o seu projeto faz e para quê. Dá para pedir a uma IA: a mensagem pronta está no site do LARA, "
+                  "em Pedir à IA.")
     else:
         detalhe_1 = f"{palavras} palavras de texto"
+        dica_1 = "Escreva no começo do README 2 ou 3 frases sobre o que o projeto faz e para quê."
+    item_1 = novo_item("1", "README explica o que é o projeto", "obrigatório",
+                       bool(readme) and palavras >= 40 and not do_modelo and not lacunas, detalhe_1, dica_1)
+    if lacunas:
+        item_1["linha"] = lacunas[0]
+    if faltas:
+        detalhe_2, dica_2 = ", ".join(faltas), ("Acrescente ao README as seções '## Como instalar' e '## Como rodar', "
+                                                "com os comandos.")
+    elif lacunas_2:
+        plural = "s" if len(lacunas_2) > 1 else ""
+        detalhe_2 = f"{len(lacunas_2)} lacuna{plural} [PREENCHER] em Como instalar ou Como rodar"
+        dica_2 = "Troque cada [PREENCHER] pelos comandos de instalar e de rodar, num bloco de código."
+    else:
+        detalhe_2, dica_2 = "seções encontradas", ""
+    item_2 = novo_item("2", "README tem como instalar e como rodar", "obrigatório", not faltas and not lacunas_2,
+                       detalhe_2, dica_2)
+    if lacunas_2 and not faltas:
+        item_2["linha"] = lacunas_2[0]
     return [
-        novo_item("1", "README explica o que é o projeto", "obrigatório",
-                  bool(readme) and palavras >= 40 and not do_modelo, detalhe_1,
-                  "Troque o título 'Nome do projeto' e o parágrafo de exemplo do modelo por 2 ou 3 frases sobre o "
-                  "que o seu projeto faz e para quê. Dá para pedir a uma IA: veja o que pedir no site do LARA, "
-                  "em Pedir à IA."
-                  if do_modelo else
-                  "Crie o README.md a partir do modelo do LARA e escreva 2 ou 3 frases sobre o que o projeto "
-                  "faz e para quê."),
-        novo_item("2", "README tem como instalar e como rodar", "obrigatório", not faltas,
-                  ", ".join(faltas) or "seções encontradas",
-                  "Acrescente ao README as seções '## Como instalar' e '## Como rodar', com os comandos."),
+        item_1,
+        item_2,
         novo_item("3", "README descreve a estrutura de pastas", "recomendado", bool(ESTRUTURA.search(texto)), "",
                   "Acrescente '## Estrutura' com uma linha por pasta principal."),
         novo_item("13", "Hardware e interfaces documentados", "recomendado", docs_hw, "",
                   "Acrescente '## Hardware e interfaces' (pinagem, portas, tópicos ROS) no README ou crie a "
                   "pasta docs/."),
     ]
+
+
+def lacunas_do_readme(texto):
+    """Acha as lacunas ``[PREENCHER]`` do README e a seção de cada uma.
+
+    Args:
+        texto: Conteúdo do README.
+
+    Returns:
+        Lista de pares ``(linha, secao)``, com a linha contada a partir de 1 e o título da seção ``##`` em que a
+        lacuna está, ou ``None`` quando ela está no topo, antes da primeira seção.
+    """
+    secao, achadas = None, []
+    for n, linha in enumerate(texto.splitlines(), 1):
+        titulo = re.match(r"^##\s+(.+?)\s*$", linha)
+        if titulo:
+            secao = titulo.group(1)
+        elif LACUNA.search(linha):
+            achadas.append((n, secao))
+    return achadas
+
+
+def lacunas_recomendadas(raiz):
+    """Lista as lacunas que ficaram em seções recomendadas do README, que não impedem juntar.
+
+    Args:
+        raiz: Pasta do repositório.
+
+    Returns:
+        Lista de dicionários com ``secao`` e ``linha`` da primeira lacuna de cada seção.
+    """
+    if os.environ.get("GITHUB_REPOSITORY", "").endswith("/modelo-repositorio"):
+        return []
+    readme = achar(raiz, {"readme.md", "readme.rst", "readme.txt", "readme"})
+    vistas = {}
+    for linha, secao in lacunas_do_readme(ler(readme) if readme else ""):
+        if secao not in SECOES_ESSENCIAIS and secao not in vistas:
+            vistas[secao] = linha
+    return [{"secao": secao, "linha": linha} for secao, linha in vistas.items()]
+
+
+def exemplos_do_modelo(raiz):
+    """Lista os arquivos de exemplo do modelo que continuam no repositório sem mudança.
+
+    Só conta quando o ``src/principal.py`` ainda é o do modelo, para não apontar um arquivo com o mesmo nome
+    escrito pelo próprio projeto. No repositório modelo, não aponta nada.
+
+    Args:
+        raiz: Pasta do repositório.
+
+    Returns:
+        Caminhos, relativos à raiz, dos arquivos de exemplo encontrados.
+    """
+    if os.environ.get("GITHUB_REPOSITORY", "").endswith("/modelo-repositorio"):
+        return []
+    principal = raiz / "src" / "principal.py"
+    if not principal.is_file() or MARCA_EXEMPLO not in ler(principal):
+        return []
+    return [caminho for caminho in EXEMPLOS_DO_MODELO if (raiz / caminho).is_file()]
 
 
 def itens_repositorio(raiz, meta):
@@ -513,7 +600,9 @@ def main():
     if a.json:
         with open(a.json, "w", encoding="utf-8") as f:
             json.dump({"repositorio": a.repo, "nota": nota(itens), "aprovado": aprovado, "itens": itens,
-                       "commits_no_padrao": commits}, f, ensure_ascii=False, indent=2)
+                       "commits_no_padrao": commits, "exemplos_do_modelo": exemplos_do_modelo(Path(a.pasta)),
+                       "lacunas_recomendadas": lacunas_recomendadas(Path(a.pasta))},
+                      f, ensure_ascii=False, indent=2)
     sys.exit(0 if aprovado or a.nao_bloquear else 1)
 
 

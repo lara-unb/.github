@@ -14,5 +14,6 @@ Cada escolha estrutural do sistema de repositórios do LARA, no formato de regis
 | [0008](0008-organizacao-de-teste-antes-do-laboratorio.md) | Organização de teste antes do laboratório | 2026-12-01 |
 | [0009](0009-fluxo-de-trabalho-github-flow.md) | Fluxo de trabalho: GitHub Flow | 2026-12-07 |
 | [0010](0010-site-do-lara-gerado-do-github.md) | Site do LARA gerado do .github, com Material for MkDocs | 2026-12-05 |
-| [0011](0011-o-que-pedir-a-ia-em-lista.md) | O que pedir à IA em lista, sem prompt pronto | 2026-12-12 |
+| [0011](0011-o-que-pedir-a-ia-em-lista.md) | O que pedir à IA em lista, sem prompt pronto (substituída pela 0013) | 2026-12-12 |
 | [0012](0012-protecao-de-repositorio-novo-por-robo.md) | Proteção de repositório novo por robô agendado | 2026-12-12 |
+| [0013](0013-readme-de-topicos-e-mensagem-pronta-curta.md) | README de tópicos e mensagem pronta curta para a IA | 2026-12-12 |

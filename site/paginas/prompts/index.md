@@ -1,13 +1,15 @@
 # Como pedir à IA
 
-A IA pode escrever o README e explicar o código. Não há texto pronto para copiar: cada pessoa fala com a IA de um
-jeito, e o que funciona é a mensagem dizer as coisas certas. Nos testes do LARA, com ChatGPT, Gemini e Claude, pedir
-com as listas abaixo deu 100% em todas as rodadas; o pedido livre ficou entre 35% e 76%.
+A IA pode preencher o README e explicar o código. Cada página abaixo tem uma **mensagem pronta**, curta, para copiar
+pelo botão do bloco e colar na IA que você usa, e diz o que colar junto.
 
-| O que fazer | O que pedir |
+| O que fazer | Mensagem pronta |
 |---|---|
-| Escrever o README | [lista do README](readme.md) |
-| Explicar o código (docstring ou Doxygen) | [lista da explicação do código](comentarios.md) |
+| Preencher o README do modelo | [README](readme.md) |
+| Explicar o código (docstring ou Doxygen) | [Explicar o código](comentarios.md) |
+
+Nos testes do LARA, com ChatGPT, Gemini e Claude, as regras dessas mensagens deram 100% em todas as rodadas; o pedido
+livre ("faz um readme pra esse projeto", "comenta esse código") ficou entre 35% e 76%.
 
 ## O que vale para qualquer pedido
 

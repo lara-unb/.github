@@ -40,6 +40,7 @@ EXT_C = (".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx", ".ino")
 FUNCAO_C = re.compile(r"^[A-Za-z_][\w:<>,\s\*&]*?[\s\*&]([A-Za-z_]\w*(?:::[A-Za-z_~]\w*)?)"
                       r"\s*\([^;{}]*\)\s*(const)?\s*\{?\s*$")
 DECLARACAO_C = re.compile(r"^[A-Za-z_][\w:<>,\s\*&]*?[\s\*&]([A-Za-z_]\w*)\s*\([^;{}]*\)\s*(const)?\s*;\s*$")
+ATRIBUTO_C = re.compile(r"\b__attribute__\s*\(\(.*?\)\)\s*|\b__declspec\s*\([^)]*\)\s*")
 NAO_FUNCAO_C = {"if", "for", "while", "switch", "return", "else", "do", "sizeof", "catch"}
 DEF_PY = re.compile(r"^(\s*)(?:async\s+)?(def|class)\s+(\w+)")
 INICIO_DOCSTRING = re.compile(r"^\s*[rRuUbB]?(\"\"\"|'''|\"|')")
@@ -194,7 +195,8 @@ def funcoes_c(texto):
         ``(nome, linha_inicial, linha_final, tem_doxygen)`` com linhas contadas a partir de 1.
     """
     definicoes, documentadas = [], set()
-    for i, atual in enumerate(texto):
+    for i, linha in enumerate(texto):
+        atual = ATRIBUTO_C.sub("", linha)
         definicao = FUNCAO_C.match(atual)
         declaracao = DECLARACAO_C.match(atual)
         if definicao and definicao.group(1).split("::")[-1] not in NAO_FUNCAO_C:
@@ -608,8 +610,8 @@ def resumo(res):
         if novo and novo["sem_explicacao"]:
             linhas_md += ["", "Como explicar: em Python, uma docstring logo abaixo do `def` (`\"\"\"Lê o sensor e "
                               "devolve a temperatura em °C.\"\"\"`); em C/C++, um bloco `/** ... */` logo acima da "
-                              "função. Exemplos no guia de contribuição. Também dá para pedir a uma IA: veja "
-                              "o que pedir em `prompts/comentarios.md` do LARA."]
+                              "função. Exemplos no guia de contribuição. Também dá para pedir a uma IA: a "
+                              "mensagem pronta está em https://lara-unb.github.io/prompts/comentarios/."]
     if c and c.get("exemplos"):
         linhas_md += ["", "### Vale conferir (C/C++)", ""] + [f"- `{g}`" for g in c["exemplos"]]
     linhas_md += ["", "Para ver os detalhes no seu computador: `pip install flake8 pylint` e rode `flake8 .` e "

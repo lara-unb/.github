@@ -58,8 +58,50 @@ def link_edicao(repo, branch, arquivo, linha=None):
     return f"https://github.com/{repo}/edit/{caminho}" + (f"#L{linha}" if linha else "")
 
 
-def faltas_do_checklist(dados, repo, branch):
-    """Transforma os itens obrigatórios que faltam em linhas do comentário.
+SITE = "https://lara-unb.github.io"
+PEDIR_README = f"[Pedir à IA: README]({SITE}/prompts/readme/)"
+PEDIR_CODIGO = f"[Pedir à IA: explicar o código]({SITE}/prompts/comentarios/)"
+FLAKE8 = {
+    "E9": "o Python não consegue ler esta linha (erro de sintaxe ou de recuo)",
+    "F63": "comparação escrita de um jeito que sempre dá o mesmo resultado",
+    "F7": "comando fora do lugar (por exemplo, `return` fora de função ou `break` fora de laço)",
+    "F821": "nome usado sem ter sido criado antes (erro de digitação?)",
+    "F822": "nome listado em `__all__` que não existe no arquivo",
+    "F823": "variável usada antes de receber valor",
+}
+
+
+def link_envio(repo, branch, pasta=""):
+    """Monta o link da página de envio de arquivos do GitHub, já na branch do pull request.
+
+    Args:
+        repo: Nome completo do repositório (``dono/nome``).
+        branch: Branch do pull request.
+        pasta: Pasta de destino dentro do repositório; vazia para a raiz.
+
+    Returns:
+        O endereço da página de envio.
+    """
+    caminho = urllib.parse.quote(f"{branch}/{pasta}".rstrip("/"))
+    return f"https://github.com/{repo}/upload/{caminho}"
+
+
+def link_apagar(repo, branch, arquivo):
+    """Monta o link que abre a confirmação para apagar um arquivo na branch do pull request.
+
+    Args:
+        repo: Nome completo do repositório.
+        branch: Branch do pull request.
+        arquivo: Caminho do arquivo.
+
+    Returns:
+        O endereço da página de apagar.
+    """
+    return f"https://github.com/{repo}/delete/{urllib.parse.quote(f'{branch}/{arquivo}')}"
+
+
+def secoes_do_checklist(dados, repo, branch):
+    """Transforma cada item obrigatório que falta numa seção curta do comentário.
 
     Args:
         dados: Conteúdo de ``checklist.json``.
@@ -67,43 +109,38 @@ def faltas_do_checklist(dados, repo, branch):
         branch: Branch do pull request.
 
     Returns:
-        Lista de linhas em Markdown, uma por item que falta.
+        Lista de seções; cada seção é ``(título, linhas em Markdown)``.
     """
-    linhas = []
+    secoes = []
     for item in (dados or {}).get("itens", []):
         if item.get("nivel") != "obrigatório" or item.get("ok") is not False:
             continue
         num = item["num"]
+        dica = item["dica"].replace("no site do LARA, em Pedir à IA", f"em {PEDIR_README}")
+        linhas = [dica]
         if num in ("1", "2", "3", "13"):
-            onde = f"[abrir o README para editar]({link_edicao(repo, branch, 'README.md')})"
+            linha = item.get("linha")
+            alvo = f"na linha {linha}, a primeira lacuna" if linha else ""
+            linhas.append(f"→ [Abrir o README para editar]({link_edicao(repo, branch, 'README.md', linha)})"
+                          + (f" ({alvo})" if alvo else "") + ".")
         elif num in ("5a", "5b"):
-            onde = (f"[abrir a página do repositório](https://github.com/{repo}) e clicar na engrenagem ao lado "
-                    "de *About*")
-        else:
-            onde = ""
-        detalhe = f" ({item['detalhe']})" if item.get("detalhe") else ""
-        dica = item["dica"].replace("no site do LARA, em Pedir à IA",
-                                    "em [Pedir à IA](https://lara-unb.github.io/prompts/readme/)")
-        linhas.append(f"**{item['titulo']}**{detalhe}. {dica}" + (f" → {onde}." if onde else ""))
-    return linhas
+            linhas.append(f"→ Abra a [página do repositório](https://github.com/{repo}) e clique na engrenagem ao lado "
+                          "de *About*.")
+        titulo = item["titulo"] + (f": {item['detalhe']}" if item.get("detalhe") else "")
+        secoes.append((titulo, linhas))
+    return secoes
 
 
-def faltas_do_codigo(dados, repo, branch):
-    """Transforma o que bloqueia no código em linhas do comentário, com link para a linha certa.
+def separar(problemas):
+    """Agrupa mensagens ``arquivo:linha: texto`` por arquivo.
 
     Args:
-        dados: Conteúdo de ``codigo.json``.
-        repo: Nome completo do repositório.
-        branch: Branch do pull request.
+        problemas: Mensagens das ferramentas.
 
     Returns:
-        Lista de linhas em Markdown, uma por arquivo (no máximo 10), com os problemas daquele arquivo
-        e um único link que abre o arquivo na primeira linha com problema.
+        Par ``(por_arquivo, soltos)``: dicionário arquivo → lista de ``(linha, texto)`` ordenada, e as mensagens
+        que não seguem o formato.
     """
-    dados = dados or {}
-    problemas = ((dados.get("python") or {}).get("erros_que_impedem_rodar", [])
-                 + (dados.get("codigo_novo") or {}).get("sem_explicacao", [])
-                 + (dados.get("codigo_novo") or {}).get("erros_cppcheck", []))
     por_arquivo, soltos = {}, []
     for problema in problemas:
         m = re.match(r"(.+?):(\d+):\s*(.*)", problema)
@@ -111,30 +148,137 @@ def faltas_do_codigo(dados, repo, branch):
             por_arquivo.setdefault(m.group(1), []).append((int(m.group(2)), m.group(3)))
         else:
             soltos.append(problema)
-    linhas = []
-    for arquivo, itens in list(por_arquivo.items())[:10]:
+    for itens in por_arquivo.values():
         itens.sort()
-        lista = "; ".join(f"linha {linha}: {texto}" for linha, texto in itens)
-        linhas.append(f"**`{arquivo}`**: {lista} → "
-                      f"[abrir o arquivo para editar]({link_edicao(repo, branch, arquivo, itens[0][0])}).")
-    return linhas + soltos[:max(0, 10 - len(linhas))]
+    return por_arquivo, soltos
 
 
-def dica_de_explicacao(dados):
-    """Devolve a explicação de como documentar o código, se algum problema for de falta de explicação.
+def o_que_falta(texto):
+    """Resume, em poucas palavras, a falta de explicação apontada pela verificação.
+
+    Args:
+        texto: Mensagem como ``função 'ler' sem docstring``.
+
+    Returns:
+        O nome entre crases, ou uma frase curta para o caso do topo do arquivo.
+    """
+    if "topo" in texto:
+        return "explicação no topo do arquivo"
+    m = re.search(r"'([^']+)'", texto)
+    return f"`{m.group(1)}`" if m else texto
+
+
+def traduzir_erro(texto):
+    """Troca a mensagem técnica do flake8 ou do cppcheck por uma frase em português, mantendo a original.
+
+    Args:
+        texto: Mensagem depois de ``arquivo:linha:``.
+
+    Returns:
+        A frase em português, com a mensagem original entre crases.
+    """
+    original = re.sub(r"^\d+:\s*", "", texto).strip()
+    codigo = re.match(r"([EF]\d+)", original)
+    if codigo:
+        for prefixo in sorted(FLAKE8, key=len, reverse=True):
+            if codigo.group(1).startswith(prefixo):
+                return f"{FLAKE8[prefixo]} (`{original}`)"
+    return f"erro grave apontado pelo cppcheck (`{original}`)"
+
+
+def secao_explicacao(dados, repo, branch):
+    """Monta a seção das funções e arquivos sem explicação, com uma linha por arquivo.
 
     Args:
         dados: Conteúdo de ``codigo.json``.
+        repo: Nome completo do repositório.
+        branch: Branch do pull request.
 
     Returns:
-        Lista com uma linha em Markdown, ou vazia.
+        ``(título, linhas)`` ou ``None`` se não faltar explicação.
     """
     faltas = ((dados or {}).get("codigo_novo") or {}).get("sem_explicacao", [])
-    if not faltas:
-        return []
-    return ["Como explicar: em Python, uma frase entre `\"\"\"` logo abaixo do `def` ou no topo do arquivo; "
-            "em C/C++, um bloco `/** ... */` logo acima da função. Para pedir a uma IA, veja o que dizer em "
-            "[Pedir à IA](https://lara-unb.github.io/prompts/comentarios/)."]
+    por_arquivo, soltos = separar(faltas)
+    if not por_arquivo and not soltos:
+        return None
+    n = len(por_arquivo)
+    linhas = ["Cada função nova precisa de um comentário curto dizendo o que faz: em C/C++, um bloco `/** ... */` "
+              "logo acima da função; em Python, uma frase entre `\"\"\"` logo abaixo do `def` e no topo do arquivo. "
+              f"A mensagem pronta para a IA está em {PEDIR_CODIGO}.", "",
+              "| Arquivo | O que falta explicar | |", "|---|---|---|"]
+    for arquivo, itens in list(por_arquivo.items())[:15]:
+        lista = ", ".join(f"{o_que_falta(texto)} (linha {linha})" for linha, texto in itens[:6])
+        if len(itens) > 6:
+            lista += f" e mais {len(itens) - 6}"
+        linhas.append(f"| `{arquivo}` | {lista} | [editar]({link_edicao(repo, branch, arquivo, itens[0][0])}) |")
+    if n > 15:
+        linhas.append(f"| e mais {n - 15} arquivos | | |")
+    linhas += [f"- {s}" for s in soltos[:5]]
+    if n > 3:
+        linhas += ["", f"**São {n} arquivos: dá para enviar todos de uma vez.** Peça à IA a explicação de todos "
+                   "juntos. Se a IA salvou os arquivos na pasta do projeto no seu computador, abra o "
+                   f"[envio de arquivos na branch `{branch}`]({link_envio(repo, branch)}), arraste para a página as "
+                   "pastas do projeto e clique em **Commit changes**: os arquivos com o mesmo caminho são "
+                   "substituídos. Se preferir, use os links da tabela, um arquivo por vez."]
+    return (f"Explicar o código ({n} arquivo{'s' if n != 1 else ''})", linhas)
+
+
+def secao_erros(dados, repo, branch):
+    """Monta a seção dos erros que impedem o código de rodar (Python) e dos erros graves do cppcheck.
+
+    Args:
+        dados: Conteúdo de ``codigo.json``.
+        repo: Nome completo do repositório.
+        branch: Branch do pull request.
+
+    Returns:
+        ``(título, linhas)`` ou ``None`` se não houver erro.
+    """
+    dados = dados or {}
+    erros = ((dados.get("python") or {}).get("erros_que_impedem_rodar", [])
+             + (dados.get("codigo_novo") or {}).get("erros_cppcheck", []))
+    por_arquivo, soltos = separar(erros)
+    if not por_arquivo and not soltos:
+        return None
+    linhas = ["Corrija a linha indicada; se não souber o que mudar, cole o arquivo na IA junto com a frase do erro.",
+              "", "| Arquivo | Linha | O que é | |", "|---|---|---|---|"]
+    total = 0
+    for arquivo, itens in por_arquivo.items():
+        for linha, texto in itens:
+            total += 1
+            if total <= 15:
+                linhas.append(f"| `{arquivo}` | {linha} | {traduzir_erro(texto)} | "
+                              f"[editar]({link_edicao(repo, branch, arquivo, linha)}) |")
+    linhas += [f"- {s}" for s in soltos[:5]]
+    total += len(soltos)
+    return (f"Erros que impedem o código de rodar ({total})", linhas)
+
+
+def recomendacoes(checklist, repo, branch):
+    """Lista o que é recomendado mas não impede juntar: lacunas em seções recomendadas e arquivos de exemplo.
+
+    Args:
+        checklist: Conteúdo de ``checklist.json``.
+        repo: Nome completo do repositório.
+        branch: Branch do pull request.
+
+    Returns:
+        Linhas em Markdown, ou lista vazia.
+    """
+    linhas = []
+    lacunas = (checklist or {}).get("lacunas_recomendadas") or []
+    if lacunas:
+        links = ", ".join(f"[{lacuna['secao']}]({link_edicao(repo, branch, 'README.md', lacuna['linha'])})"
+                          for lacuna in lacunas)
+        linhas += ["", f"- **README com [PREENCHER] em {len(lacunas)} seç{'ões' if len(lacunas) > 1 else 'ão'}**: "
+                   f"{links}. Complete o que souber; se uma seção não se aplica ao projeto, apague a seção inteira."]
+    exemplos = (checklist or {}).get("exemplos_do_modelo") or []
+    if exemplos:
+        links = ", ".join(f"[`{arquivo}`]({link_apagar(repo, branch, arquivo)})" for arquivo in exemplos)
+        linhas += ["", "- **Arquivos de exemplo do modelo**: se o seu projeto não usa, apague-os, para que a IA e "
+                   "quem chegar depois não confundam com o seu código. Clique em cada um e confirme em "
+                   f"**Commit changes**: {links}."]
+    return ["#### Recomendado (não impede juntar)"] + linhas if linhas else []
 
 
 def montar(checklist, codigo, repo, branch):
@@ -149,24 +293,29 @@ def montar(checklist, codigo, repo, branch):
     Returns:
         O comentário em Markdown.
     """
-    faltas = faltas_do_checklist(checklist, repo, branch) + faltas_do_codigo(codigo, repo, branch)
-    rodape = ["", "<sub>Este aviso é da verificação do LARA e se atualiza a cada envio. Regras e exemplos: "
-              "[lara-unb.github.io](https://lara-unb.github.io).</sub>"]
+    secoes = secoes_do_checklist(checklist, repo, branch)
+    secoes += [s for s in (secao_explicacao(codigo, repo, branch), secao_erros(codigo, repo, branch)) if s]
+    extra = recomendacoes(checklist, repo, branch)
+    rodape = ["", f"<sub>Este aviso é da verificação do LARA e se atualiza a cada envio. Regras e exemplos: "
+              f"[lara-unb.github.io]({SITE}).</sub>"]
     if checklist is None and codigo is None:
         return "\n".join([MARCA, "### Verificação do LARA", "",
                           "Não consegui ler o resultado desta vez. Clique em **Details** ao lado da verificação "
                           "para ver o motivo."] + rodape)
-    if not faltas:
+    if not secoes:
         return "\n".join([MARCA, "### Verificação do LARA: tudo certo", "",
-                          "Pode juntar: clique em **Merge pull request** e depois em **Confirm merge**."] + rodape)
-    cabeca = [MARCA, f"### Verificação do LARA: falta{'m' if len(faltas) > 1 else ''} {len(faltas)} "
-              f"coisa{'s' if len(faltas) > 1 else ''} para juntar", "",
-              f"Corrija pelos links abaixo: eles já abrem o arquivo na branch `{branch}`. Ao clicar em "
-              "**Commit changes**, deixe marcado *Commit directly to the "
-              f"`{branch}` branch*. A verificação roda de novo sozinha em um ou dois minutos.", ""]
-    corpo = [f"{n}. {linha}" for n, linha in enumerate(faltas, 1)]
-    dica = dica_de_explicacao(codigo)
-    return "\n".join(cabeca + corpo + ([""] + dica if dica else []) + rodape)
+                          "Pode juntar: clique em **Merge pull request** e depois em **Confirm merge**."]
+                         + ([""] + extra if extra else []) + rodape)
+    n = len(secoes)
+    cabeca = [MARCA, f"### Verificação do LARA: falta{'m' if n > 1 else ''} {n} coisa{'s' if n > 1 else ''} "
+              "para juntar", "",
+              "Dá para corrigir tudo pelo navegador, nos links abaixo: eles já abrem o arquivo na sua branch. Ao "
+              f"salvar, clique em **Commit changes** e deixe marcado *Commit directly to the `{branch}` branch*. A "
+              "verificação roda de novo sozinha em um ou dois minutos e este aviso se atualiza."]
+    corpo = []
+    for numero, (titulo, linhas) in enumerate(secoes, 1):
+        corpo += ["", f"#### {numero}. {titulo}", ""] + linhas
+    return "\n".join(cabeca + corpo + ([""] + extra if extra else []) + rodape)
 
 
 def chamar(metodo, caminho, token, corpo=None):

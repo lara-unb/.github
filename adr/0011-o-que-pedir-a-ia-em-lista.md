@@ -1,7 +1,7 @@
 # 0011 — O que pedir à IA em lista, sem prompt pronto
 
 - **Data:** 2026-12-12
-- **Situação:** aceita; substitui os prompts prontos de 03/12
+- **Situação:** substituída pela [0013](0013-readme-de-topicos-e-mensagem-pronta-curta.md); substituía os prompts prontos de 03/12
 
 ## Contexto
 

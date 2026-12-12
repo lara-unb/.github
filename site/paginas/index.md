@@ -38,7 +38,7 @@ garantem o mínimo para que outra pessoa entenda o projeto, rode e continue, e n
 | Checklist | 17 perguntas de sim ou não para saber se o repositório está pronto | [Regras → Checklist](regras/checklist.md) |
 | Repositório modelo | começa um projeto já cumprindo o checklist | [lara-unb/modelo-repositorio](https://github.com/lara-unb/modelo-repositorio) |
 | Verificação automática | confere o checklist e o código novo a cada *pull request* e explica o que falta | aba *Actions* de cada repositório |
-| Pedir à IA | o que dizer à IA para ela escrever o README e explicar o código no padrão do LARA | [Pedir à IA](prompts/index.md) |
+| Pedir à IA | mensagens prontas para a IA preencher o README e explicar o código no padrão do LARA | [Pedir à IA](prompts/index.md) |
 | Validades | um robô avisa todo mês o que vai vencer ou mudar | [Manutenção → Validades](manutencao/validades.md) |
 | Decisões | cada escolha do sistema, com alternativas e evidência | [Decisões](decisoes/index.md) |
 
