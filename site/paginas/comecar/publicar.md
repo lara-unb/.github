@@ -13,11 +13,11 @@ Serve um projeto em que você está trabalhando ou qualquer código que tenha.
 1. Abra o [repositório modelo](https://github.com/lara-unb/modelo-repositorio) e clique em **Use this template** →
    **Create a new repository**.
 2. Preencha:
-    - **Owner**: `lara-unb`.
+    - **Owner**: `lara-unb`. O GitHub sugere a sua conta: troque.
     - **Repository name**: minúsculas, com hífen, começando pelo tipo (`projeto-`, `pacote-`, `tutorial-`,
       `trabalho-` ou `artigo-`). Exemplo: `projeto-leitor-imu`.
     - **Description**: uma frase do que o projeto faz.
-    - **Public**.
+    - **Public**. Ao trocar o *Owner*, o GitHub muda para *Private* sozinho: volte para *Public*.
 3. Clique em **Create repository**.
 
 ![Página do repositório modelo, com o botão Use this template](../imagens/modelo.png){ .print }
