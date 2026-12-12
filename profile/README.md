@@ -14,11 +14,12 @@ O **LARA** é o Laboratório de Automação e Robótica da Universidade de Bras�
 trabalhos dos nossos projetos de robótica, automação, controle e engenharia de reabilitação.
 
 > Cada repositório deve permitir que **outra pessoa**, no semestre seguinte ou anos depois, entenda o projeto, rode e
-> continue o trabalho. As regras existem só para isso.
+> continue o trabalho. As regras existem para isso.
 
 <sub>Na foto, um dos robôs humanoides NAO do laboratório.</sub>
 
 <br clear="right">
+<br>
 
 <p align="center">
   <a href="https://lara-unb.github.io/"><img src="https://raw.githubusercontent.com/lara-unb/.github/main/profile/guia.svg" alt="Guia do LARA em lara-unb.github.io: passo a passo com imagens, mensagens prontas para a IA e as regras explicadas. Clique para abrir." width="100%"></a>
@@ -65,7 +66,7 @@ Nome em minúsculas, palavras separadas por hífen, começando pelo tipo:
 
 ## Repositórios
 
-**80 repositórios** · 24 com mudanças no último ano · atualizado em 12/12/2026
+**80 repositórios** · 16 com mudanças no último ano · atualizado em 12/12/2026
 
 ### Ativos no último ano
 
@@ -73,14 +74,6 @@ Nome em minúsculas, palavras separadas por hífen, começando pelo tipo:
 |---|---|---|---|---|
 | [modelo-repositorio](https://github.com/lara-unb/modelo-repositorio) | Modelo de repositório do LARA: README, licença, .gitignore, CHANGELOG, citação e verificação automática… | Laboratório e documentos | [![Qualidade](https://github.com/lara-unb/modelo-repositorio/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/modelo-repositorio/actions/workflows/qualidade.yml) | 2026-12-12 |
 | [gh-example](https://github.com/lara-unb/gh-example) | Controla um braço robótico de 4 servos em Python: você informa um ponto (x, y, z) e ele calcula os ângulos… | Outros | [![Qualidade](https://github.com/lara-unb/gh-example/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/gh-example/actions/workflows/qualidade.yml) | 2026-12-12 |
-| [teste-claude-firmware](https://github.com/lara-unb/teste-claude-firmware) | Teste: firmware ESP32 que lê um sensor analógico e manda a média pela serial | Outros | [![Qualidade](https://github.com/lara-unb/teste-claude-firmware/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/teste-claude-firmware/actions/workflows/qualidade.yml) | 2026-12-12 |
-| [projeto-leitor-imu](https://github.com/lara-unb/projeto-leitor-imu) | Leitura e gravação de ângulos de uma IMU pela porta serial. | Outros | [![Qualidade](https://github.com/lara-unb/projeto-leitor-imu/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-leitor-imu/actions/workflows/qualidade.yml) | 2026-12-12 |
-| [projeto-array](https://github.com/lara-unb/projeto-array) | código em c que percorre uma array | Outros | [![Qualidade](https://github.com/lara-unb/projeto-array/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-array/actions/workflows/qualidade.yml) | 2026-12-12 |
-| [projeto-teste](https://github.com/lara-unb/projeto-teste) | teste para validação de tutorial | Outros | [![Qualidade](https://github.com/lara-unb/projeto-teste/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-teste/actions/workflows/qualidade.yml) | 2026-12-12 |
-| [teste-tutorial](https://github.com/lara-unb/teste-tutorial) | teste tutorial | Outros | [![Qualidade](https://github.com/lara-unb/teste-tutorial/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/teste-tutorial/actions/workflows/qualidade.yml) | 2026-12-12 |
-| [trabalho-fse](https://github.com/lara-unb/trabalho-fse) | Repositorio dedicado ao trabalho final de fse. | Outros | [![Qualidade](https://github.com/lara-unb/trabalho-fse/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/trabalho-fse/actions/workflows/qualidade.yml) | 2026-12-12 |
-| [teste-claude-chamador-antigo](https://github.com/lara-unb/teste-claude-chamador-antigo) | Teste: verificação com o chamador antigo, sem permissão de comentar | Outros | [![Qualidade](https://github.com/lara-unb/teste-claude-chamador-antigo/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/teste-claude-chamador-antigo/actions/workflows/qualidade.yml) | 2026-12-12 |
-| [teste-claude-leitor-imu](https://github.com/lara-unb/teste-claude-leitor-imu) | Leitura e gravação de ângulos de uma IMU pela porta serial | Outros | [![Qualidade](https://github.com/lara-unb/teste-claude-leitor-imu/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/teste-claude-leitor-imu/actions/workflows/qualidade.yml) | 2026-12-12 |
 | [imu_yostlab_basics](https://github.com/lara-unb/imu_yostlab_basics) | Biblioteca e guia básico para utilizar o IMU. | Movimento humano e sensores | — | 2026-12-11 |
 | [tutorial_documentacao_imu](https://github.com/lara-unb/tutorial_documentacao_imu) | _sem descrição_ | Movimento humano e sensores | — | 2026-12-11 |
 | [lara-unb.github.io](https://github.com/lara-unb/lara-unb.github.io) | Site do LARA (UnB): como trabalhar com código e repositórios no laboratório | Laboratório e documentos | — | 2026-12-11 |

@@ -14,11 +14,12 @@ O **LARA** é o Laboratório de Automação e Robótica da Universidade de Bras�
 trabalhos dos nossos projetos de robótica, automação, controle e engenharia de reabilitação.
 
 > Cada repositório deve permitir que **outra pessoa**, no semestre seguinte ou anos depois, entenda o projeto, rode e
-> continue o trabalho. As regras existem só para isso.
+> continue o trabalho. As regras existem para isso.
 
 <sub>Na foto, um dos robôs humanoides NAO do laboratório.</sub>
 
 <br clear="right">
+<br>
 
 <p align="center">
   <a href="https://{{ORG}}.github.io/"><img src="https://raw.githubusercontent.com/{{ORG}}/.github/main/profile/guia.svg" alt="Guia do LARA em {{ORG}}.github.io: passo a passo com imagens, mensagens prontas para a IA e as regras explicadas. Clique para abrir." width="100%"></a>
