@@ -40,7 +40,7 @@ trabalhos dos nossos projetos de robótica, automação, controle e engenharia d
    [mensagem pronta do README](https://lara-unb.github.io/prompts/readme/) ou a
    [de explicar o código](https://lara-unb.github.io/prompts/comentarios/), cole na IA junto com o README e o código, e
    copie a resposta pelo **botão do bloco de código**.
-5. **Junte quando ficar verde**: *Merge pull request* → *Confirm merge*.
+5. **Junte quando a verificação aprovar**: *Merge pull request* → *Confirm merge*.
 
 O passo a passo com imagens está no [guia do LARA](https://lara-unb.github.io/comecar/publicar/).
 

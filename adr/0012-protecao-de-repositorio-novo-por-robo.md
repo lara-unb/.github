@@ -5,7 +5,7 @@
 
 ## Contexto
 
-A regra de proteção é por repositório no plano gratuito, e quem cria um repositório a partir do modelo não leva a regra do modelo. No teste com alunos (11/12), nenhum dos quatro repositórios novos tinha proteção: três gravaram direto na main e dois juntaram pull request com a verificação vermelha.
+A regra de proteção é por repositório no plano gratuito, e quem cria um repositório a partir do modelo não leva a regra do modelo. No teste com alunos (11/12), nenhum dos quatro repositórios novos tinha proteção: três gravaram direto na main e dois juntaram pull request reprovado pela verificação.
 
 ## Alternativas
 

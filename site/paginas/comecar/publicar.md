@@ -82,7 +82,7 @@ verificação roda de novo sozinha e o aviso se atualiza.
 
 Quando o aviso disser **tudo certo**, clique em **Merge pull request** → **Confirm merge**. O projeto está na `main`.
 
-![Verificação verde, pronta para juntar](../imagens/pr-verde.png){ .print }
+![Verificação aprovada, pronta para juntar](../imagens/pr-verde.png){ .print }
 
 ## Passo 6 — Acabamentos (recomendados)
 

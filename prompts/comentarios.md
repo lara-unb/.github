@@ -60,7 +60,7 @@ LARA, erro e senha apontados.
 | **Nota média** | **100%** | **35%** |
 
 No pedido livre, o ChatGPT corrigiu o erro por conta própria nas duas rodadas, sem avisar no código, e nenhuma IA usou
-docstring ou Doxygen: com aqueles comentários a verificação continuaria vermelha.
+docstring ou Doxygen: com aqueles comentários a verificação continuaria reprovando o código.
 
 **03/12/2026, Claude Haiku e Claude Sonnet**, 3 rodadas por modelo, com as mesmas regras em forma de prompt pronto:
 100% nos dois modelos, contra 58% a 67% do pedido simples "Comente este código.".

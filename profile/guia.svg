@@ -44,6 +44,6 @@
   <text class="t3" x="820" y="214" font-size="18" fill="#eef4fa">Documentar com a IA</text>
   <circle cx="796" cy="240" r="10" fill="none" stroke="#7fd6f2" stroke-opacity=".5" stroke-width="2"/>
   <g class="f4"><circle cx="796" cy="240" r="11" fill="#7fd6f2"/><path d="M790.5 240 L794.5 244 L801.5 235.5" fill="none" stroke="#08202f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-  <text class="t4" x="820" y="246" font-size="18" fill="#eef4fa">Juntar quando ficar verde</text>
+  <text class="t4" x="820" y="246" font-size="18" fill="#eef4fa">Juntar quando a verificação aprovar</text>
   </g>
 </svg>

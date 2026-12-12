@@ -36,7 +36,7 @@ de ser dono no mesmo dia em que sai.
 | Repositório sentinela | todo dia 2 | o `modelo-repositorio` roda a verificação completa mesmo sem mudança nenhuma. Se algo de fora quebrou (uma ação do GitHub, o pylint, o Qlty), ele falha antes de algum aluno topar com o problema | aba Actions do `modelo-repositorio` |
 | Dependabot | uma vez por mês | abre um pull request quando sai versão nova de uma ação do GitHub usada pelo `.github` | pull requests do `.github` |
 | Página da organização | toda segunda | atualiza a tabela de repositórios | página inicial da organização |
-| Proteger repositórios novos | a cada 15 minutos (e todos os repositórios toda segunda) | aplica o Padrão LARA na branch principal de todo repositório público criado nas últimas 48 horas, para que a `main` só receba mudança por pull request com a verificação verde | aba Actions do `.github` |
+| Proteger repositórios novos | a cada 15 minutos (e todos os repositórios toda segunda) | aplica o Padrão LARA na branch principal de todo repositório público criado nas últimas 48 horas, para que a `main` só receba mudança por pull request aprovado pela verificação | aba Actions do `.github` |
 
 O modelo não tem Dependabot: num repositório recém-criado, o pull request automático de atualização aparecia antes
 do código do aluno e confundia quem estava começando (teste de 11/12/2026). As ações usadas pelos alunos ficam no
@@ -112,7 +112,7 @@ por repositório e precisa ser rodada de novo quando surgem repositórios novos.
 | Nível | Em quais repositórios | O que muda para o aluno |
 |---|---|---|
 | **Mínimo** | o `.github` e os que ainda não ligaram a verificação | ninguém apaga a `main` nem reescreve o histórico dela |
-| **Básico** | todos os que têm a verificação Qualidade LARA | nada entra na `main` sem *pull request* e sem a verificação verde (README, licença, nada de segredo, código novo explicado e sem erro grave). **Não precisa de aprovação**: quem trabalha sozinho junta o próprio PR |
+| **Básico** | todos os que têm a verificação Qualidade LARA | nada entra na `main` sem *pull request* e sem a aprovação da verificação (README, licença, nada de segredo, código novo explicado e sem erro grave). **Não precisa de aprovação**: quem trabalha sozinho junta o próprio PR |
 | **Equipe** | os que têm o *topic* `lara-equipe` | o básico, mais uma aprovação de outra pessoa |
 
 O nível básico é o que garante que o repositório melhora a cada mudança: o que já existia não é cobrado, mas tudo o

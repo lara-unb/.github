@@ -8,7 +8,7 @@ mesma regra ("Padrão LARA") em cada repositório. São três níveis:
     básico   todos os repositórios com a verificação automática: além do mínimo, mudança só entra na main
              por pull request e com a verificação passando (README, licença, nada de segredo, código novo
              explicado e sem erro grave). Não precisa de aprovação de outra pessoa: quem trabalha sozinho abre
-             o pull request e junta ele mesmo assim que a verificação fica verde.
+             o pull request e junta ele mesmo assim que a verificação aprova.
     equipe   repositórios com o topic lara-equipe: além do básico, uma aprovação de outra pessoa.
 
 Os administradores da organização podem passar por cima da regra em emergência, por exemplo para apagar do

@@ -24,7 +24,7 @@ deve ser a correção do README**. É a contribuição mais útil para o próxim
 
 ## 4. Mude aos poucos
 
-Cada mudança numa *branch*, com *pull request* e verificação verde. Você não precisa documentar o projeto inteiro
+Cada mudança numa *branch*, com *pull request* aprovado pela verificação. Você não precisa documentar o projeto inteiro
 de uma vez: a verificação só cobra a explicação das funções que você **criou ou mexeu** (a regra do escoteiro:
 deixe o que você tocou melhor do que encontrou).
 

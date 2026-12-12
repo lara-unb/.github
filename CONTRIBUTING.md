@@ -8,10 +8,10 @@ Não precisa ser de software para seguir: são cinco passos.
 1. **Crie uma *branch*** a partir da `main` com um nome curto: `ajuste-leitura-imu`, `docs-instalacao-linux`.
 2. **Faça as mudanças** e grave com mensagens claras (veja abaixo).
 3. **Abra um *pull request*** (PR). O modelo já traz as perguntas que precisamos.
-4. **Espere a verificação automática** ficar verde. Se ficar vermelha, a mensagem diz o que falta.
+4. **Espere a verificação automática** aprovar. Se ela reprovar, a mensagem diz o que falta.
 5. **Peça para alguém olhar** (colega, orientador ou responsável pelo repositório) e junte na `main`.
 
-> **Trabalha sozinho no projeto?** Os passos são os mesmos, menos o 5: assim que a verificação ficar verde, você
+> **Trabalha sozinho no projeto?** Os passos são os mesmos, menos o 5: assim que a verificação aprovar, você
 > mesmo clica em **Merge pull request**. A `main` não aceita envio direto, para que tudo o que chegue nela tenha
 > passado pela verificação. Editando pelo site do GitHub, ele já oferece criar a *branch* e o PR na hora de salvar.
 
@@ -75,7 +75,7 @@ time.sleep(0.01)  # o sensor envia a 100 Hz; esperar menos só gasta CPU
 ```
 
 A verificação automática mostra a porcentagem de arquivos e funções explicados no projeto inteiro. A meta do LARA é
-**80% ou mais**. No que você **criou ou mexeu**, a explicação é obrigatória: o PR só fica verde quando cada função
+**80% ou mais**. No que você **criou ou mexeu**, a explicação é obrigatória: o PR só é aprovado quando cada função
 nova ou alterada tem a sua. O código antigo que você não tocou não é cobrado.
 
 ## Verificação automática

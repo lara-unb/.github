@@ -5,7 +5,7 @@
 
 ## Contexto
 
-Exigir documentação e qualidade no projeto inteiro faria todo repositório antigo ficar vermelho no primeiro pull request, e ninguém conseguiria corrigir um detalhe sem documentar anos de código.
+Exigir documentação e qualidade no projeto inteiro faria todo repositório antigo ser reprovado no primeiro pull request, e ninguém conseguiria corrigir um detalhe sem documentar anos de código.
 
 ## Alternativas
 
