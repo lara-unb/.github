@@ -11,12 +11,11 @@ on:
         type: string
         default: "3.12"
 
-permissions:
-  contents: read
-
 jobs:
   checklist:
     name: Checklist do LARA
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -46,6 +45,8 @@ jobs:
 
   codigo:
     name: Qualidade do código
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -107,6 +108,8 @@ jobs:
 
   qlty:
     name: Manutenibilidade (Qlty)
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     continue-on-error: true
