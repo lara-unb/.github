@@ -84,9 +84,10 @@ def numeros(org):
     Returns:
         Dicionário com os valores que substituem os marcadores ``{{...}}`` da página inicial.
     """
-    repos = [r for r in paginado(f"orgs/{org}/repos") if not r.get("private") and not r.get("fork")]
+    repos = [r for r in paginado(f"orgs/{org}/repos")
+             if not r.get("private") and not r.get("fork") and r["name"] != ".github"]
     agora = datetime.now(timezone.utc)
-    ativos = sum(1 for r in repos if r.get("pushed_at") and
+    ativos = sum(1 for r in repos if r.get("pushed_at") and not r.get("archived") and
                  (agora - datetime.fromisoformat(r["pushed_at"].replace("Z", "+00:00"))).days <= 365)
     membros = len(paginado(f"orgs/{org}/public_members")) if not os.environ.get("GITHUB_TOKEN") else \
         len(paginado(f"orgs/{org}/members"))
