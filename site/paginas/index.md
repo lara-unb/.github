@@ -66,7 +66,7 @@ hide:
 <p class="lara-rotulo">Um projeto do LARA</p>
 <h2>Projeto EMA: pedalar com eletroestimulação</h2>
 <p>O Projeto EMA une a eletroestimulação funcional a equipamentos robóticos, como triciclos, para a reabilitação de pessoas com lesão nos membros inferiores. Com ele, a equipe do LARA competiu na CYBATHLON, competição internacional em que pessoas com deficiência usam tecnologia assistiva.</p>
-<p>O vídeo, da organização da CYBATHLON, conta a história de Estevão Carvalho Lopes, da equipe EMA. Por trás de cada pedalada há anos de código passado de aluno para aluno, e é esse código que as regras deste site querem manter vivo.</p>
+<p>O vídeo, da organização da CYBATHLON, conta a história de Estevão Carvalho Lopes, da equipe EMA. Por trás de cada pedalada há muitas pessoas e anos de trabalho, que precisam ser mantidos, guardados e, quando preciso, evoluídos, para que a ciência siga avançando e a vida de quem participa e pode se beneficiar disso, como o Estevão, continue melhorando.</p>
 <a class="lara-link-seta" href="comecar/continuar/">Como continuar um projeto como esse →</a>
 </div>
 <figure class="lara-video">
