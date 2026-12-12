@@ -82,7 +82,9 @@ def faltas_do_checklist(dados, repo, branch):
         else:
             onde = ""
         detalhe = f" ({item['detalhe']})" if item.get("detalhe") else ""
-        linhas.append(f"**{item['titulo']}**{detalhe}. {item['dica']}" + (f" → {onde}." if onde else ""))
+        dica = item["dica"].replace("no site do LARA, em Pedir à IA",
+                                    "em [Pedir à IA](https://lara-unb.github.io/prompts/readme/)")
+        linhas.append(f"**{item['titulo']}**{detalhe}. {dica}" + (f" → {onde}." if onde else ""))
     return linhas
 
 
@@ -95,22 +97,27 @@ def faltas_do_codigo(dados, repo, branch):
         branch: Branch do pull request.
 
     Returns:
-        Lista de linhas em Markdown, uma por problema (no máximo 10).
+        Lista de linhas em Markdown, uma por arquivo (no máximo 10), com os problemas daquele arquivo
+        e um único link que abre o arquivo na primeira linha com problema.
     """
     dados = dados or {}
     problemas = ((dados.get("python") or {}).get("erros_que_impedem_rodar", [])
                  + (dados.get("codigo_novo") or {}).get("sem_explicacao", [])
                  + (dados.get("codigo_novo") or {}).get("erros_cppcheck", []))
-    linhas = []
-    for problema in problemas[:10]:
+    por_arquivo, soltos = {}, []
+    for problema in problemas:
         m = re.match(r"(.+?):(\d+):\s*(.*)", problema)
-        if not m:
-            linhas.append(problema)
-            continue
-        arquivo, linha, texto = m.groups()
-        linhas.append(f"**`{arquivo}`, linha {linha}**: {texto} → "
-                      f"[abrir o arquivo para editar]({link_edicao(repo, branch, arquivo, linha)}).")
-    return linhas
+        if m:
+            por_arquivo.setdefault(m.group(1), []).append((int(m.group(2)), m.group(3)))
+        else:
+            soltos.append(problema)
+    linhas = []
+    for arquivo, itens in list(por_arquivo.items())[:10]:
+        itens.sort()
+        lista = "; ".join(f"linha {linha}: {texto}" for linha, texto in itens)
+        linhas.append(f"**`{arquivo}`**: {lista} → "
+                      f"[abrir o arquivo para editar]({link_edicao(repo, branch, arquivo, itens[0][0])}).")
+    return linhas + soltos[:max(0, 10 - len(linhas))]
 
 
 def dica_de_explicacao(dados):
