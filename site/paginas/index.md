@@ -61,6 +61,22 @@ hide:
 <div><b>17</b><small>itens no checklist</small></div>
 </div>
 
+<div class="lara-projeto">
+<div class="lara-projeto__texto">
+<p class="lara-rotulo">Um projeto do LARA</p>
+<h2>Projeto EMA: pedalar com eletroestimulação</h2>
+<p>O Projeto EMA une a eletroestimulação funcional a equipamentos robóticos, como triciclos, para a reabilitação de pessoas com lesão nos membros inferiores. Com ele, a equipe do LARA competiu na CYBATHLON, competição internacional em que pessoas com deficiência usam tecnologia assistiva.</p>
+<p>O vídeo, da organização da CYBATHLON, conta a história de Estevão Carvalho Lopes, da equipe EMA. Por trás de cada pedalada há anos de código passado de aluno para aluno, e é esse código que as regras deste site querem manter vivo.</p>
+<a class="lara-link-seta" href="comecar/continuar/">Como continuar um projeto como esse →</a>
+</div>
+<figure class="lara-video">
+<div class="lara-video__quadro">
+<iframe src="https://www.youtube-nocookie.com/embed/gfbFMlJAoO0?rel=0" title="The Story of Estevão Carvalho Lopes, vídeo da CYBATHLON" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<figcaption>The Story of Estevão Carvalho Lopes · CYBATHLON, no YouTube</figcaption>
+</figure>
+</div>
+
 ## Por que existe
 
 Um projeto de laboratório passa de mão em mão a cada semestre. Quando o README não diz como rodar, quando não há

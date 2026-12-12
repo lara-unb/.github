@@ -237,7 +237,48 @@ body::before {
 }
 .md-typeset .lara-numeros small { font-size: .66rem; color: var(--lara-suave); }
 
+.md-typeset .lara-projeto {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 1.6rem;
+  align-items: center;
+  margin: .4rem 0 2.2rem;
+  padding: 1.4rem;
+  border: 1px solid var(--lara-linha);
+  border-radius: .8rem;
+  background: var(--lara-cartao);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.md-typeset .lara-projeto h2 {
+  margin: .2rem 0 .6rem;
+  font-family: var(--lara-display);
+  font-stretch: 108%;
+  color: var(--lara-titulo);
+}
+.md-typeset .lara-projeto p { color: var(--lara-suave); font-size: .78rem; }
+.md-typeset .lara-projeto .lara-link-seta { margin-left: 0; }
+.md-typeset .lara-video { margin: 0; width: 100%; }
+.md-typeset .lara-video__quadro {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: .55rem;
+  overflow: hidden;
+  border: 1px solid var(--lara-linha);
+  background: #08202f;
+}
+.md-typeset .lara-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.md-typeset .lara-video figcaption {
+  margin: .5rem 0 0;
+  max-width: none;
+  font-family: var(--md-code-font-family);
+  font-size: .62rem;
+  color: var(--lara-suave);
+  text-align: left;
+}
+
 @media screen and (max-width: 59.9844em) {
+  .md-typeset .lara-projeto { grid-template-columns: 1fr; padding: 1rem; }
   .md-typeset .lara-hero { grid-template-columns: 1fr; padding-top: .8rem; }
   .md-typeset .lara-arte { max-width: 20rem; margin: 0 auto; }
   .md-typeset .lara-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
