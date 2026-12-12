@@ -8,7 +8,7 @@
   <a href="https://github.com/lara-unb/.github/blob/main/POLITICA.md"><img alt="Política dos repositórios" src="https://img.shields.io/badge/pol%C3%ADtica-13%20regras-0b2a4a?style=for-the-badge"></a>
 </p>
 
-<img align="right" width="170" src="https://raw.githubusercontent.com/lara-unb/.github/main/profile/nao.jpg" alt="Robô humanoide NAO acenando">
+<img align="right" width="170" src="https://raw.githubusercontent.com/lara-unb/.github/main/profile/nao.jpg" alt="Robô humanoide NAO na estante do LARA">
 
 O **LARA** é o Laboratório de Automação e Robótica da Universidade de Brasília. Aqui ficam os códigos, tutoriais e
 trabalhos dos nossos projetos de robótica, automação, controle e engenharia de reabilitação.
@@ -16,8 +16,7 @@ trabalhos dos nossos projetos de robótica, automação, controle e engenharia d
 > Cada repositório deve permitir que **outra pessoa**, no semestre seguinte ou anos depois, entenda o projeto, rode e
 > continue o trabalho. As regras existem só para isso.
 
-<sub>Na foto, o robô humanoide NAO, o mesmo modelo usado no laboratório. Foto: Anonimski, Wikimedia Commons, domínio
-público (CC0).</sub>
+<sub>Na foto, um dos robôs humanoides NAO do laboratório.</sub>
 
 ## Publicar um projeto em 5 passos
 
