@@ -13,6 +13,7 @@ Este repositório é especial: o GitHub usa o que está aqui em **todos os repos
 | `.github/workflows/qualidade.yml` | A verificação reutilizável (checklist + qualidade do código) |
 | `.github/workflows/perfil.yml` | Atualiza a tabela de repositórios toda segunda-feira |
 | `.github/workflows/validades.yml` | Confere todo dia 1º o que vence ou saiu do ar e abre uma *issue* de manutenção |
+| `.github/workflows/protecao.yml` | Protege a branch principal de todo repositório novo, a cada 15 minutos |
 | `.github/dependabot.yml` | Abre um *pull request* por mês quando sai versão nova de alguma ação usada |
 | `ferramentas/` | Os scripts usados pelas verificações; também rodam no computador |
 | `MANUTENCAO.md` | Como manter tudo funcionando: o que vence, o que roda sozinho, o que fazer quando algo sai do ar |

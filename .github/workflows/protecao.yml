@@ -1,0 +1,46 @@
+name: Proteger repositórios novos
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      todos:
+        description: Conferir todos os repositórios, e não só os criados nas últimas 48 horas
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: protecao
+  cancel-in-progress: false
+
+jobs:
+  proteger:
+    name: Aplicar o Padrão LARA
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Aplicar
+        env:
+          GITHUB_TOKEN: ${{ secrets.LARA_PROTECAO_TOKEN }}
+          TODOS: ${{ github.event_name == 'schedule' && github.event.schedule == '0 9 * * 1' || inputs.todos }}
+        run: |
+          if [ -z "$GITHUB_TOKEN" ]; then
+            echo "::notice title=LARA::Falta o segredo LARA_PROTECAO_TOKEN. Veja MANUTENCAO.md, seção Robô de proteção."
+            exit 0
+          fi
+          if [ "$TODOS" = "true" ]; then
+            python ferramentas/protecao.py "${{ github.repository_owner }}"
+          else
+            python ferramentas/protecao.py "${{ github.repository_owner }}" --novos 48
+          fi

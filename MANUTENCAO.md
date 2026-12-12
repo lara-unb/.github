@@ -34,12 +34,34 @@ de ser dono no mesmo dia em que sai.
 |---|---|---|---|
 | Conferir validades | todo dia 1º | lê o `validades.yml`, confere as datas na fonte, vê se as páginas de referência ainda abrem, confere o repositório sentinela e a proteção da branch principal. Abre ou atualiza **uma única issue** com o que pede ação e grava o relatório em [`relatorios/validades.md`](relatorios/validades.md) | issues com o rótulo `manutencao` |
 | Repositório sentinela | todo dia 2 | o `modelo-repositorio` roda a verificação completa mesmo sem mudança nenhuma. Se algo de fora quebrou (uma ação do GitHub, o pylint, o Qlty), ele falha antes de algum aluno topar com o problema | aba Actions do `modelo-repositorio` |
-| Dependabot | uma vez por mês | abre um pull request quando sai versão nova de uma ação do GitHub ou de uma biblioteca do modelo | pull requests do `.github` e do modelo |
+| Dependabot | uma vez por mês | abre um pull request quando sai versão nova de uma ação do GitHub usada pelo `.github` | pull requests do `.github` |
 | Página da organização | toda segunda | atualiza a tabela de repositórios | página inicial da organização |
+| Proteger repositórios novos | a cada 15 minutos (e todos os repositórios toda segunda) | aplica o Padrão LARA na branch principal de todo repositório público criado nas últimas 48 horas, para que a `main` só receba mudança por pull request com a verificação verde | aba Actions do `.github` |
+
+O modelo não tem Dependabot: num repositório recém-criado, o pull request automático de atualização aparecia antes
+do código do aluno e confundia quem estava começando (teste de 11/12/2026). As ações usadas pelos alunos ficam no
+workflow reutilizável do `.github`, que o Dependabot daqui mantém atualizado.
 
 O GitHub desliga os agendamentos de um repositório público que passa 60 dias sem atividade, sem avisar ninguém. O
 robô de validades evita isso de dois jeitos: grava o relatório do mês no próprio repositório, o que conta como
 atividade, e confere se o sentinela rodou nos últimos 40 dias.
+
+## Robô de proteção
+
+No plano gratuito do GitHub não existe regra única para a organização inteira, e o repositório criado a partir do
+modelo nasce sem proteção. O robô `Proteger repositórios novos` resolve isso, mas precisa de um token de
+administrador, que só um dono da organização pode criar:
+
+1. No GitHub, foto do perfil → **Settings** → **Developer settings** → **Personal access tokens** →
+   **Fine-grained tokens** → **Generate new token**.
+2. **Resource owner**: `lara-unb`. **Expiration**: 1 ano. **Repository access**: *All repositories*.
+3. **Permissions** → *Repository permissions* → **Administration**: *Read and write*. O resto fica como está.
+4. Copie o token. Em `lara-unb/.github` → **Settings** → **Secrets and variables** → **Actions** →
+   **New repository secret**, nome `LARA_PROTECAO_TOKEN`, cole o token e salve.
+5. Anote a data de expiração no `validades.yml` (item *Token do robô de proteção*).
+
+Sem o segredo, o robô só avisa que falta e não falha. Para aplicar na mão:
+`python ferramentas/protecao.py lara-unb --novos 48`.
 
 ## Quando a issue de validades abrir
 
@@ -59,7 +81,7 @@ No começo de cada semestre letivo, o cuidador confere:
 - [ ] os donos da organização (pelo menos dois, um professor)
 - [ ] se algum workflow passou a usar senha ou token pessoal; se sim, anotar a data de expiração no `validades.yml`
 - [ ] a proteção dos repositórios novos: `python ferramentas/protecao.py lara-unb --simular` e depois sem `--simular`
-- [ ] os prompts de documentação: rodar de novo os testes com o modelo de IA que os alunos estiverem usando
+- [ ] as instruções de documentação (`prompts/`): rodar de novo os testes com as IAs que os alunos estiverem usando
 - [ ] os repositórios sem mudança há mais de um ano: confirmar com o responsável e arquivar
 - [ ] as datas de `revisar` que passaram: conferir a fonte e marcar a próxima revisão
 

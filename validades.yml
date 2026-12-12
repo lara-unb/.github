@@ -102,15 +102,23 @@
   onde: "secrets dos repositórios e da organização"
   revisar: 2027-03-01
   fonte: https://docs.github.com/pt/actions/security-for-github-actions/security-guides/automatic-token-authentication
-  se_parar: "Hoje nenhum workflow usa senha nem token pessoal: todos usam o GITHUB_TOKEN, que o GitHub cria e apaga sozinho a cada execução. Se alguém criar um token pessoal, registrar aqui um item com a data de expiração dele."
+  se_parar: "Só o robô de proteção usa token pessoal (item abaixo). Os outros workflows usam o GITHUB_TOKEN, que o GitHub cria e apaga sozinho a cada execução. Se alguém criar outro token pessoal, registrar aqui um item com a data de expiração dele."
   bloqueia: sim
 
-- nome: Prompts de documentação testados
+- nome: Token do robô de proteção (LARA_PROTECAO_TOKEN)
   tipo: sistema
-  onde: "prompts/ (testados com Claude Haiku em 03/12/2026)"
+  onde: "secret do repositório .github, usado por .github/workflows/protecao.yml"
+  revisar: 2027-03-01
+  fonte: https://docs.github.com/pt/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+  se_parar: "Repositórios novos deixam de ser protegidos sozinhos (o robô só avisa). Um dono da organização gera um token novo (MANUTENCAO.md, seção Robô de proteção), troca o segredo e anota aqui a nova data em vence."
+  bloqueia: não
+
+- nome: Instruções de documentação testadas
+  tipo: sistema
+  onde: "prompts/ (testadas com Claude em 03/12/2026 e com ChatGPT e Gemini em 12/12/2026)"
   revisar: 2027-06-03
   fonte: https://github.com/lara-unb/.github/tree/main/prompts
-  se_parar: "Modelos de IA são trocados e aposentados. A cada semestre, rodar de novo os testes dos prompts com o modelo que os alunos estiverem usando e atualizar a seção Testes."
+  se_parar: "Modelos de IA são trocados e aposentados. A cada semestre, rodar de novo os testes das instruções com as IAs que os alunos estiverem usando e atualizar a seção Testes."
   bloqueia: não
 
 - nome: ROS 1 Noetic (última versão do ROS 1)

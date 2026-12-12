@@ -18,6 +18,9 @@ Uso (precisa de um token de administrador da organização em GITHUB_TOKEN):
     python ferramentas/protecao.py lara-unb --simular
     python ferramentas/protecao.py lara-unb
     python ferramentas/protecao.py lara-unb --conferir
+    python ferramentas/protecao.py lara-unb --novos 48     só os criados nas últimas 48 horas
+
+Repositório privado fica de fora: no plano gratuito, a regra só vale para repositório público.
 """
 
 import argparse
@@ -27,6 +30,7 @@ import os
 import sys
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta, timezone
 
 NOME_DA_REGRA = "Padrão LARA"
 TOPIC_EQUIPE = "lara-equipe"
@@ -199,7 +203,10 @@ def main():
     parser.add_argument("--simular", action="store_true", help="mostra o que faria, sem mudar nada")
     parser.add_argument("--conferir", action="store_true", help="lista os repositórios ainda sem proteção")
     parser.add_argument("--repositorio", help="aplica em um repositório só")
+    parser.add_argument("--novos", type=float, metavar="HORAS",
+                        help="só os repositórios criados nas últimas HORAS (usado pelo robô de proteção)")
     args = parser.parse_args()
+    corte = datetime.now(timezone.utc) - timedelta(hours=args.novos) if args.novos else None
 
     if args.conferir:
         sem_protecao, sem_criterios = conferir(args.organizacao)
@@ -211,6 +218,10 @@ def main():
         if repo.get("archived") or repo.get("fork"):
             continue
         if args.repositorio and repo["name"] != args.repositorio:
+            continue
+        if repo.get("private"):
+            continue
+        if corte and datetime.fromisoformat(repo["created_at"].replace("Z", "+00:00")) < corte:
             continue
         print(aplicar(args.organizacao, repo, args.simular))
 
