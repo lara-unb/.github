@@ -66,17 +66,17 @@ Nome em minúsculas, palavras separadas por hífen, começando pelo tipo:
 
 ## Repositórios
 
-**81 repositórios** · 16 com mudanças no último ano · atualizado em 12/12/2026
+**81 repositórios** · 16 com mudanças no último ano · atualizado em 14/12/2026
 
 ### Ativos no último ano
 
 | Repositório | O que é | Área | Qualidade | Última mudança |
 |---|---|---|---|---|
+| [lara-unb.github.io](https://github.com/lara-unb/lara-unb.github.io) | Site do LARA (UnB): como trabalhar com código e repositórios no laboratório | Laboratório e documentos | — | 2026-12-12 |
 | [modelo-repositorio](https://github.com/lara-unb/modelo-repositorio) | Modelo de repositório do LARA: README, licença, .gitignore, CHANGELOG, citação e verificação automática… | Laboratório e documentos | [![Qualidade](https://github.com/lara-unb/modelo-repositorio/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/modelo-repositorio/actions/workflows/qualidade.yml) | 2026-12-12 |
 | [gh-example](https://github.com/lara-unb/gh-example) | Controla um braço robótico de 4 servos em Python: você informa um ponto (x, y, z) e ele calcula os ângulos… | Outros | [![Qualidade](https://github.com/lara-unb/gh-example/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/gh-example/actions/workflows/qualidade.yml) | 2026-12-12 |
 | [imu_yostlab_basics](https://github.com/lara-unb/imu_yostlab_basics) | Biblioteca e guia básico para utilizar o IMU. | Movimento humano e sensores | — | 2026-12-11 |
 | [tutorial_documentacao_imu](https://github.com/lara-unb/tutorial_documentacao_imu) | _sem descrição_ | Movimento humano e sensores | — | 2026-12-11 |
-| [lara-unb.github.io](https://github.com/lara-unb/lara-unb.github.io) | Site do LARA (UnB): como trabalhar com código e repositórios no laboratório | Laboratório e documentos | — | 2026-12-11 |
 | [Edubot_2026](https://github.com/lara-unb/Edubot_2026) | _sem descrição_ | Ensino | — | 2026-12-10 |
 | [imu-clinical-bottlenecks](https://github.com/lara-unb/imu-clinical-bottlenecks) | Materiais complementares de uma revisão narrativa sobre os gargalos que limitam a confiança clínica de… | Movimento humano e sensores | — | 2026-11-25 |
 | [ros-mcp-UR3-antigravity](https://github.com/lara-unb/ros-mcp-UR3-antigravity) | _sem descrição_ | Manipuladores | — | 2026-11-19 |
