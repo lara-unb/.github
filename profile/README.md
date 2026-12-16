@@ -66,12 +66,13 @@ Nome em minúsculas, palavras separadas por hífen, começando pelo tipo:
 
 ## Repositórios
 
-**81 repositórios** · 16 com mudanças no último ano · atualizado em 15/12/2026
+**82 repositórios** · 17 com mudanças no último ano · atualizado em 16/12/2026
 
 ### Ativos no último ano
 
 | Repositório | O que é | Área | Qualidade | Última mudança |
 |---|---|---|---|---|
+| [projeto-demo-braco-robotico](https://github.com/lara-unb/projeto-demo-braco-robotico) | Controle de um braço robótico de quatro servos | Outros | [![Qualidade](https://github.com/lara-unb/projeto-demo-braco-robotico/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/projeto-demo-braco-robotico/actions/workflows/qualidade.yml) | 2026-12-15 |
 | [lara-unb.github.io](https://github.com/lara-unb/lara-unb.github.io) | Site do LARA (UnB): como trabalhar com código e repositórios no laboratório | Laboratório e documentos | — | 2026-12-12 |
 | [modelo-repositorio](https://github.com/lara-unb/modelo-repositorio) | Modelo de repositório do LARA: README, licença, .gitignore, CHANGELOG, citação e verificação automática… | Laboratório e documentos | [![Qualidade](https://github.com/lara-unb/modelo-repositorio/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/modelo-repositorio/actions/workflows/qualidade.yml) | 2026-12-12 |
 | [gh-example](https://github.com/lara-unb/gh-example) | Controla um braço robótico de 4 servos em Python: você informa um ponto (x, y, z) e ele calcula os ângulos… | Outros | [![Qualidade](https://github.com/lara-unb/gh-example/actions/workflows/qualidade.yml/badge.svg)](https://github.com/lara-unb/gh-example/actions/workflows/qualidade.yml) | 2026-12-12 |
